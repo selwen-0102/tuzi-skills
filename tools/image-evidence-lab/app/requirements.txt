@@ -1,0 +1,5 @@
+c2pa-python==0.39.1
+opencv-contrib-python-headless==5.1.0.95
+Pillow==13.0.0
+requests==2.34.2
+onnxruntime==1.23.2

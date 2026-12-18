@@ -4,6 +4,10 @@ English | [中文](./README.md)
 
 AI content generation skills for Claude Code and OpenClaw, powered by Tuzi API (api.tu-zi.com).
 
+## Standalone web tools
+
+[Image Evidence Lab](./tools/image-evidence-lab/README.md): a local/LAN image provenance and super-resolution evidence tool, with configurable API image generation and automatic inspection. Runs as a separate Python service; see its directory for setup and licensing.
+
 ## Prerequisites
 
 - Node.js environment installed

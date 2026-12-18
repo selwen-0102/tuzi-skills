@@ -1,0 +1,833 @@
+{
+  "version": "3.0-research",
+  "enabled": false,
+  "status": "new_test_completed",
+  "featureVersion": "residual-color-interpolation-v2",
+  "neuralFeatureVersion": "native-rgb64-fourpatch-v3",
+  "modelCount": 3,
+  "fusion": "two_of_three",
+  "thresholds": {
+    "forest": 0.6250000000000002,
+    "boost": -82.97334289550781,
+    "neural": 0.44923147559165955,
+    "boostDirection": 1
+  },
+  "weights": {
+    "residual-sr.onnx": "1a726d66ff03631051fb1b1aacb629dff6bfb5297d5c017c58f709ebdcc3cfb4",
+    "boost.xml.gz": "929febde2747e7cdfe60c8162dfdfac86c0b5840a9ec43c27cdf3caf4626e032",
+    "forest.xml.gz": "1c28b8f0c2e5c3f3ac8635d018cc7ae137b299280774393c32901b2875cc0e0d"
+  },
+  "scope": "Real-ESRGAN general/anime、FSRCNN、ESPCN实验样本；EDSR仅作未见架构测试；未覆盖Topaz/SUPIR等全部工具。",
+  "calibration": {
+    "sources": 380,
+    "photoSources": 150,
+    "negativeSourceAnyFalsePositive": 0,
+    "worstRecall": 0.8066666666666666,
+    "meanRecall": 0.88,
+    "byFamily": {
+      "anime6b_x4": 0.8733333333333333,
+      "espcn_x2": 0.8666666666666667,
+      "fsrcnn_x2": 0.8066666666666666,
+      "fsrcnn_x4": 0.9133333333333333,
+      "general_x2": 0.9333333333333333,
+      "general_x4": 0.8866666666666667
+    }
+  },
+  "protocolSHA256": "3934f77503f9c51f77b49f210221acc717cfa2f63b6a17af165a909126a07df5",
+  "scoreMeaning": "树投票、boost margin与CNN margin均不是超分历史概率；低分、分歧均保持不确定",
+  "testSummary": {
+    "originals": 49,
+    "knownRecall": 0.6904761904761905,
+    "negativeSourceAnyFalsePositiveRate": 0.12244897959183673,
+    "negativeFalsePositiveSources": 6,
+    "negativeFPRWilson95": [
+      0.057347477598098245,
+      0.2424466240188096
+    ],
+    "zeroFalsePositiveOneSided95Upper": null,
+    "perVariant": {
+      "anime6b_x4": {
+        "sourceCount": 49,
+        "positiveCalls": 32,
+        "rate": 0.6530612244897959,
+        "wilson95": [
+          0.5131093521943979,
+          0.7707579039068555
+        ],
+        "label": 1,
+        "notApplicable": 4
+      },
+      "bicubic_1.5": {
+        "sourceCount": 49,
+        "positiveCalls": 0,
+        "rate": 0.0,
+        "wilson95": [
+          0,
+          0.07270029673590504
+        ],
+        "label": 0,
+        "notApplicable": 4
+      },
+      "bicubic_2": {
+        "sourceCount": 49,
+        "positiveCalls": 0,
+        "rate": 0.0,
+        "wilson95": [
+          0,
+          0.07270029673590504
+        ],
+        "label": 0,
+        "notApplicable": 4
+      },
+      "bicubic_3": {
+        "sourceCount": 49,
+        "positiveCalls": 0,
+        "rate": 0.0,
+        "wilson95": [
+          0,
+          0.07270029673590504
+        ],
+        "label": 0,
+        "notApplicable": 4
+      },
+      "bicubic_4": {
+        "sourceCount": 49,
+        "positiveCalls": 0,
+        "rate": 0.0,
+        "wilson95": [
+          0,
+          0.07270029673590504
+        ],
+        "label": 0,
+        "notApplicable": 4
+      },
+      "bilinear_1.5": {
+        "sourceCount": 49,
+        "positiveCalls": 1,
+        "rate": 0.02040816326530612,
+        "wilson95": [
+          0.003611579538530696,
+          0.10693768467754147
+        ],
+        "label": 0,
+        "notApplicable": 4
+      },
+      "bilinear_2": {
+        "sourceCount": 49,
+        "positiveCalls": 0,
+        "rate": 0.0,
+        "wilson95": [
+          0,
+          0.07270029673590504
+        ],
+        "label": 0,
+        "notApplicable": 4
+      },
+      "bilinear_3": {
+        "sourceCount": 49,
+        "positiveCalls": 0,
+        "rate": 0.0,
+        "wilson95": [
+          0,
+          0.07270029673590504
+        ],
+        "label": 0,
+        "notApplicable": 4
+      },
+      "bilinear_4": {
+        "sourceCount": 49,
+        "positiveCalls": 0,
+        "rate": 0.0,
+        "wilson95": [
+          0,
+          0.07270029673590504
+        ],
+        "label": 0,
+        "notApplicable": 4
+      },
+      "cubic_x2": {
+        "sourceCount": 49,
+        "positiveCalls": 0,
+        "rate": 0.0,
+        "wilson95": [
+          0,
+          0.07270029673590504
+        ],
+        "label": 0,
+        "notApplicable": 3
+      },
+      "cubic_x4": {
+        "sourceCount": 49,
+        "positiveCalls": 0,
+        "rate": 0.0,
+        "wilson95": [
+          0,
+          0.07270029673590504
+        ],
+        "label": 0,
+        "notApplicable": 3
+      },
+      "denoise": {
+        "sourceCount": 49,
+        "positiveCalls": 2,
+        "rate": 0.04081632653061224,
+        "wilson95": [
+          0.011265396927928273,
+          0.13713283476831106
+        ],
+        "label": 0,
+        "notApplicable": 4
+      },
+      "edsr_x2": {
+        "sourceCount": 49,
+        "positiveCalls": 32,
+        "rate": 0.6530612244897959,
+        "wilson95": [
+          0.5131093521943979,
+          0.7707579039068555
+        ],
+        "label": 1,
+        "notApplicable": 3
+      },
+      "espcn_x2": {
+        "sourceCount": 49,
+        "positiveCalls": 32,
+        "rate": 0.6530612244897959,
+        "wilson95": [
+          0.5131093521943979,
+          0.7707579039068555
+        ],
+        "label": 1,
+        "notApplicable": 3
+      },
+      "fsrcnn_x2": {
+        "sourceCount": 49,
+        "positiveCalls": 31,
+        "rate": 0.6326530612244898,
+        "wilson95": [
+          0.49266811386889864,
+          0.7533501747521878
+        ],
+        "label": 1,
+        "notApplicable": 3
+      },
+      "fsrcnn_x4": {
+        "sourceCount": 49,
+        "positiveCalls": 37,
+        "rate": 0.7551020408163265,
+        "wilson95": [
+          0.619134127396842,
+          0.8539779661052471
+        ],
+        "label": 1,
+        "notApplicable": 4
+      },
+      "general_x2": {
+        "sourceCount": 49,
+        "positiveCalls": 42,
+        "rate": 0.8571428571428571,
+        "wilson95": [
+          0.7333202681083708,
+          0.9290366627945541
+        ],
+        "label": 1,
+        "notApplicable": 4
+      },
+      "general_x4": {
+        "sourceCount": 49,
+        "positiveCalls": 29,
+        "rate": 0.5918367346938775,
+        "wilson95": [
+          0.4524706997204626,
+          0.7178496539402894
+        ],
+        "label": 1,
+        "notApplicable": 4
+      },
+      "jpeg_then_resize": {
+        "sourceCount": 49,
+        "positiveCalls": 0,
+        "rate": 0.0,
+        "wilson95": [
+          0,
+          0.07270029673590504
+        ],
+        "label": 0,
+        "notApplicable": 4
+      },
+      "lanczos_1.5": {
+        "sourceCount": 49,
+        "positiveCalls": 1,
+        "rate": 0.02040816326530612,
+        "wilson95": [
+          0.003611579538530696,
+          0.10693768467754147
+        ],
+        "label": 0,
+        "notApplicable": 3
+      },
+      "lanczos_2": {
+        "sourceCount": 49,
+        "positiveCalls": 0,
+        "rate": 0.0,
+        "wilson95": [
+          0,
+          0.07270029673590504
+        ],
+        "label": 0,
+        "notApplicable": 4
+      },
+      "lanczos_3": {
+        "sourceCount": 49,
+        "positiveCalls": 0,
+        "rate": 0.0,
+        "wilson95": [
+          0,
+          0.07270029673590504
+        ],
+        "label": 0,
+        "notApplicable": 4
+      },
+      "lanczos_4": {
+        "sourceCount": 49,
+        "positiveCalls": 0,
+        "rate": 0.0,
+        "wilson95": [
+          0,
+          0.07270029673590504
+        ],
+        "label": 0,
+        "notApplicable": 4
+      },
+      "lanczos_x2": {
+        "sourceCount": 49,
+        "positiveCalls": 0,
+        "rate": 0.0,
+        "wilson95": [
+          0,
+          0.07270029673590504
+        ],
+        "label": 0,
+        "notApplicable": 3
+      },
+      "lanczos_x4": {
+        "sourceCount": 49,
+        "positiveCalls": 0,
+        "rate": 0.0,
+        "wilson95": [
+          0,
+          0.07270029673590504
+        ],
+        "label": 0,
+        "notApplicable": 3
+      },
+      "linear_x2": {
+        "sourceCount": 49,
+        "positiveCalls": 0,
+        "rate": 0.0,
+        "wilson95": [
+          0,
+          0.07270029673590504
+        ],
+        "label": 0,
+        "notApplicable": 4
+      },
+      "linear_x4": {
+        "sourceCount": 49,
+        "positiveCalls": 0,
+        "rate": 0.0,
+        "wilson95": [
+          0,
+          0.07270029673590504
+        ],
+        "label": 0,
+        "notApplicable": 4
+      },
+      "matched_general_outscale2": {
+        "sourceCount": 49,
+        "positiveCalls": 0,
+        "rate": 0.0,
+        "wilson95": [
+          0,
+          0.07270029673590504
+        ],
+        "label": 0,
+        "notApplicable": 3
+      },
+      "native": {
+        "sourceCount": 49,
+        "positiveCalls": 4,
+        "rate": 0.08163265306122448,
+        "wilson95": [
+          0.032202296241712225,
+          0.19189387041486136
+        ],
+        "label": 0,
+        "notApplicable": 3
+      },
+      "nearest4": {
+        "sourceCount": 49,
+        "positiveCalls": 0,
+        "rate": 0.0,
+        "wilson95": [
+          0,
+          0.07270029673590504
+        ],
+        "label": 0,
+        "notApplicable": 4
+      },
+      "nearest_x2": {
+        "sourceCount": 49,
+        "positiveCalls": 1,
+        "rate": 0.02040816326530612,
+        "wilson95": [
+          0.003611579538530696,
+          0.10693768467754147
+        ],
+        "label": 0,
+        "notApplicable": 3
+      },
+      "nearest_x4": {
+        "sourceCount": 49,
+        "positiveCalls": 0,
+        "rate": 0.0,
+        "wilson95": [
+          0,
+          0.07270029673590504
+        ],
+        "label": 0,
+        "notApplicable": 3
+      },
+      "resize_then_sharpen": {
+        "sourceCount": 49,
+        "positiveCalls": 0,
+        "rate": 0.0,
+        "wilson95": [
+          0,
+          0.07270029673590504
+        ],
+        "label": 0,
+        "notApplicable": 3
+      },
+      "sharpen": {
+        "sourceCount": 49,
+        "positiveCalls": 2,
+        "rate": 0.04081632653061224,
+        "wilson95": [
+          0.011265396927928273,
+          0.13713283476831106
+        ],
+        "label": 0,
+        "notApplicable": 1
+      }
+    },
+    "elapsedSeconds": 5.521880875108764,
+    "negativeBadSources": [
+      "2f05282b732fc07f05a8f3672e796453b309d3b283565b2c5b71c56768ae2137",
+      "56adb8fe823322221bb8bac8e6aed4b39ec41e35f18af40a32d267f9651bef10",
+      "788e038317038d2fcf62214f4197b6e0d1da1981a160e0b59c172c36734c2ff9",
+      "8cb88de1633297b58ce928f480236fdac7b77335c1413f1db7702e1a3c33753d",
+      "b65db131837844706d3c3f4e281d1588dda80430215ac203ac02ed8c7b0eec5d",
+      "ef306a1f0c67f7a32bcbebc8d1d51b9c531bfca3aafd1d6fee85f2f70b7f32d6"
+    ],
+    "decisionLimits": "所有低分/分歧/不适用均是不确定，不能断言未超分；基准负类不是已证明完整历史的相机原片。"
+  },
+  "regressionSummary": {
+    "originals": 125,
+    "knownRecall": 0.852,
+    "negativeSourceAnyFalsePositiveRate": 0.112,
+    "negativeFalsePositiveSources": 14,
+    "negativeFPRWilson95": [
+      0.06789776657366933,
+      0.17923980390046323
+    ],
+    "zeroFalsePositiveOneSided95Upper": null,
+    "perVariant": {
+      "anime6b_x4": {
+        "sourceCount": 125,
+        "positiveCalls": 103,
+        "rate": 0.824,
+        "wilson95": [
+          0.7478757357145998,
+          0.8808032002812276
+        ],
+        "label": 1,
+        "notApplicable": 2
+      },
+      "bicubic_1.5": {
+        "sourceCount": 125,
+        "positiveCalls": 0,
+        "rate": 0.0,
+        "wilson95": [
+          0,
+          0.0298164567965626
+        ],
+        "label": 0,
+        "notApplicable": 3
+      },
+      "bicubic_2": {
+        "sourceCount": 125,
+        "positiveCalls": 0,
+        "rate": 0.0,
+        "wilson95": [
+          0,
+          0.0298164567965626
+        ],
+        "label": 0,
+        "notApplicable": 3
+      },
+      "bicubic_3": {
+        "sourceCount": 125,
+        "positiveCalls": 0,
+        "rate": 0.0,
+        "wilson95": [
+          0,
+          0.0298164567965626
+        ],
+        "label": 0,
+        "notApplicable": 3
+      },
+      "bicubic_4": {
+        "sourceCount": 125,
+        "positiveCalls": 0,
+        "rate": 0.0,
+        "wilson95": [
+          0,
+          0.0298164567965626
+        ],
+        "label": 0,
+        "notApplicable": 3
+      },
+      "bilinear_1.5": {
+        "sourceCount": 125,
+        "positiveCalls": 0,
+        "rate": 0.0,
+        "wilson95": [
+          0,
+          0.0298164567965626
+        ],
+        "label": 0,
+        "notApplicable": 3
+      },
+      "bilinear_2": {
+        "sourceCount": 125,
+        "positiveCalls": 0,
+        "rate": 0.0,
+        "wilson95": [
+          0,
+          0.0298164567965626
+        ],
+        "label": 0,
+        "notApplicable": 3
+      },
+      "bilinear_3": {
+        "sourceCount": 125,
+        "positiveCalls": 0,
+        "rate": 0.0,
+        "wilson95": [
+          0,
+          0.0298164567965626
+        ],
+        "label": 0,
+        "notApplicable": 3
+      },
+      "bilinear_4": {
+        "sourceCount": 125,
+        "positiveCalls": 0,
+        "rate": 0.0,
+        "wilson95": [
+          0,
+          0.0298164567965626
+        ],
+        "label": 0,
+        "notApplicable": 3
+      },
+      "cubic_x2": {
+        "sourceCount": 125,
+        "positiveCalls": 0,
+        "rate": 0.0,
+        "wilson95": [
+          0,
+          0.0298164567965626
+        ],
+        "label": 0,
+        "notApplicable": 3
+      },
+      "cubic_x4": {
+        "sourceCount": 125,
+        "positiveCalls": 0,
+        "rate": 0.0,
+        "wilson95": [
+          0,
+          0.0298164567965626
+        ],
+        "label": 0,
+        "notApplicable": 3
+      },
+      "denoise": {
+        "sourceCount": 125,
+        "positiveCalls": 6,
+        "rate": 0.048,
+        "wilson95": [
+          0.022181703179511375,
+          0.10077237376458122
+        ],
+        "label": 0,
+        "notApplicable": 3
+      },
+      "espcn_x2": {
+        "sourceCount": 125,
+        "positiveCalls": 107,
+        "rate": 0.856,
+        "wilson95": [
+          0.783838881626985,
+          0.9069318011338623
+        ],
+        "label": 1,
+        "notApplicable": 3
+      },
+      "fsrcnn_x2": {
+        "sourceCount": 125,
+        "positiveCalls": 100,
+        "rate": 0.8,
+        "wilson95": [
+          0.7214084909988655,
+          0.860701634923197
+        ],
+        "label": 1,
+        "notApplicable": 3
+      },
+      "fsrcnn_x4": {
+        "sourceCount": 125,
+        "positiveCalls": 116,
+        "rate": 0.928,
+        "wilson95": [
+          0.8688158161825682,
+          0.9616612967995742
+        ],
+        "label": 1,
+        "notApplicable": 3
+      },
+      "general_x2": {
+        "sourceCount": 125,
+        "positiveCalls": 106,
+        "rate": 0.848,
+        "wilson95": [
+          0.7747677991353888,
+          0.9004799469342036
+        ],
+        "label": 1,
+        "notApplicable": 3
+      },
+      "general_x4": {
+        "sourceCount": 125,
+        "positiveCalls": 107,
+        "rate": 0.856,
+        "wilson95": [
+          0.783838881626985,
+          0.9069318011338623
+        ],
+        "label": 1,
+        "notApplicable": 3
+      },
+      "jpeg_then_resize": {
+        "sourceCount": 125,
+        "positiveCalls": 0,
+        "rate": 0.0,
+        "wilson95": [
+          0,
+          0.0298164567965626
+        ],
+        "label": 0,
+        "notApplicable": 3
+      },
+      "lanczos_1.5": {
+        "sourceCount": 125,
+        "positiveCalls": 0,
+        "rate": 0.0,
+        "wilson95": [
+          0,
+          0.0298164567965626
+        ],
+        "label": 0,
+        "notApplicable": 3
+      },
+      "lanczos_2": {
+        "sourceCount": 125,
+        "positiveCalls": 0,
+        "rate": 0.0,
+        "wilson95": [
+          0,
+          0.0298164567965626
+        ],
+        "label": 0,
+        "notApplicable": 3
+      },
+      "lanczos_3": {
+        "sourceCount": 125,
+        "positiveCalls": 0,
+        "rate": 0.0,
+        "wilson95": [
+          0,
+          0.0298164567965626
+        ],
+        "label": 0,
+        "notApplicable": 3
+      },
+      "lanczos_4": {
+        "sourceCount": 125,
+        "positiveCalls": 0,
+        "rate": 0.0,
+        "wilson95": [
+          0,
+          0.0298164567965626
+        ],
+        "label": 0,
+        "notApplicable": 3
+      },
+      "lanczos_x2": {
+        "sourceCount": 125,
+        "positiveCalls": 0,
+        "rate": 0.0,
+        "wilson95": [
+          0,
+          0.0298164567965626
+        ],
+        "label": 0,
+        "notApplicable": 3
+      },
+      "lanczos_x4": {
+        "sourceCount": 125,
+        "positiveCalls": 0,
+        "rate": 0.0,
+        "wilson95": [
+          0,
+          0.0298164567965626
+        ],
+        "label": 0,
+        "notApplicable": 3
+      },
+      "linear_x2": {
+        "sourceCount": 125,
+        "positiveCalls": 0,
+        "rate": 0.0,
+        "wilson95": [
+          0,
+          0.0298164567965626
+        ],
+        "label": 0,
+        "notApplicable": 3
+      },
+      "linear_x4": {
+        "sourceCount": 125,
+        "positiveCalls": 0,
+        "rate": 0.0,
+        "wilson95": [
+          0,
+          0.0298164567965626
+        ],
+        "label": 0,
+        "notApplicable": 3
+      },
+      "matched_general_outscale2": {
+        "sourceCount": 125,
+        "positiveCalls": 0,
+        "rate": 0.0,
+        "wilson95": [
+          0,
+          0.0298164567965626
+        ],
+        "label": 0,
+        "notApplicable": 3
+      },
+      "native": {
+        "sourceCount": 125,
+        "positiveCalls": 14,
+        "rate": 0.112,
+        "wilson95": [
+          0.06789776657366933,
+          0.17923980390046323
+        ],
+        "label": 0,
+        "notApplicable": 3
+      },
+      "nearest4": {
+        "sourceCount": 125,
+        "positiveCalls": 0,
+        "rate": 0.0,
+        "wilson95": [
+          0,
+          0.0298164567965626
+        ],
+        "label": 0,
+        "notApplicable": 3
+      },
+      "nearest_x2": {
+        "sourceCount": 125,
+        "positiveCalls": 0,
+        "rate": 0.0,
+        "wilson95": [
+          0,
+          0.0298164567965626
+        ],
+        "label": 0,
+        "notApplicable": 3
+      },
+      "nearest_x4": {
+        "sourceCount": 125,
+        "positiveCalls": 0,
+        "rate": 0.0,
+        "wilson95": [
+          0,
+          0.0298164567965626
+        ],
+        "label": 0,
+        "notApplicable": 3
+      },
+      "resize_then_sharpen": {
+        "sourceCount": 125,
+        "positiveCalls": 0,
+        "rate": 0.0,
+        "wilson95": [
+          0,
+          0.0298164567965626
+        ],
+        "label": 0,
+        "notApplicable": 3
+      },
+      "sharpen": {
+        "sourceCount": 125,
+        "positiveCalls": 6,
+        "rate": 0.048,
+        "wilson95": [
+          0.022181703179511375,
+          0.10077237376458122
+        ],
+        "label": 0,
+        "notApplicable": 3
+      }
+    },
+    "elapsedSeconds": 29.483125125057995,
+    "negativeBadSources": [
+      "0a23e163410bd242fd8bcb7d56ff210f91b6ffdda54f1dfd7ce980ffb3d15839",
+      "2754d8ab434a9a97d0532b80d21976971d7661a9ffb5697c09a554073a3d1b24",
+      "3ddbeb52971fd32035ed4a08621aac6e10b86fe1d682373ba93eed75a29fd628",
+      "3fce35455417e2cdbf8b9b11d5ee99499e0173c9719d06a9c0fb88fa4cb8ae50",
+      "4757876b293efa666e92c684ce11970f84b39474ac084bb8e630f69c81e1852c",
+      "53f5ffc9320fb57be49b0d3ce68ecc61d0c295caa39178487df10dfb9f0988ee",
+      "5a99d1842431a9563728f0887d2a1039df7ea89b75f8d7f2e08da8345bc891bc",
+      "98d763c3250c546c749c9928692d699479f67ddfff1ec62330bdb2d4cc7f79b6",
+      "9a78bf61a66be324b7d69a8de336d0843e8eaaf75756e99645b0d231d1f0b3ad",
+      "9e0bd4ce552f50ed2c7a7505d31a9a43105ce27eaafc62ef8b2819188a0b553d",
+      "9ed66cd0700143182f2a20ece75c96b4844bbd12f7a890d910119e7ffdfd8b79",
+      "a93ff96c529ef519d52285beb2fe7e78b91c37666f69ddc3f8496d4e244aba3c",
+      "a9c9cd258bb35187fbc136f936f4031fe31920e274c75ed5d39ee6f9bd1c4065",
+      "f86832f8a588f86ff80da25926cd239b37124710eff77556c5d573012a196b5f"
+    ],
+    "decisionLimits": "所有低分/分歧/不适用均是不确定，不能断言未超分；基准负类不是已证明完整历史的相机原片。"
+  },
+  "disabledReason": "普通图片会被错认：49个新来源中有6个误报，旧125个来源中有14个误报；Real-ESRGAN×4只检出29/49（59.2%），低于60%的要求。因此没有启用，继续使用原来的限定范围检测。",
+  "experimental": true,
+  "rawEvaluationReason": "新测试普通处理误报6/49源；general_x4检出29/49，不足启用要求；旧125源普通处理回归新增误报14源",
+  "validatedOn": "2026-12-11"
+}

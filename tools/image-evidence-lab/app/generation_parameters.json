@@ -1,0 +1,3596 @@
+{
+  "version": 1,
+  "profiles": [
+    {
+      "id": "images-common",
+      "protocols": [
+        "images"
+      ],
+      "title": "图片生成 · 协议基础（型号清单优先）",
+      "source": "https://apius.tu-zi.com/docs/api/reference-relay-image-generation",
+      "defaultBody": {
+        "model": "YOUR_MODEL",
+        "prompt": "一只坐在窗边的橘猫，柔和自然光，细腻插画风格",
+        "size": "1024x1024",
+        "n": 1,
+        "quality": "auto",
+        "response_format": "url"
+      },
+      "fields": [
+        {
+          "path": "model",
+          "label": "模型",
+          "type": "string",
+          "required": true,
+          "default": "YOUR_MODEL",
+          "description": "使用当前服务商和 Key 可用的精确模型名；同名跨站不保证参数兼容。"
+        },
+        {
+          "path": "prompt",
+          "label": "提示词",
+          "type": "string",
+          "required": true,
+          "default": "一只坐在窗边的橘猫，柔和自然光，细腻插画风格",
+          "description": "生成或编辑指令。"
+        },
+        {
+          "path": "size",
+          "label": "输出尺寸",
+          "type": "string",
+          "default": "1024x1024",
+          "enabledByDefault": true,
+          "description": "此处为工具建议初始值，不代表供应商默认值。本清单为协议基础值，精确型号文档优先。 通用文档建议值：1024x1024, 1536x1024, 1024x1536, 512x512, 256x256；可按所选型号/服务商文档填写其他值。"
+        },
+        {
+          "path": "n",
+          "label": "生成张数",
+          "type": "integer",
+          "default": 1,
+          "min": 1,
+          "max": 4,
+          "enabledByDefault": true,
+          "description": "文档上游数量范围为 1–10；本工具每次最多接收 4 张，初始为 1，实际支持取决于模型与渠道。"
+        },
+        {
+          "path": "quality",
+          "label": "质量",
+          "type": "string",
+          "default": "auto",
+          "enabledByDefault": true,
+          "description": "此处为工具建议初始值，不代表供应商默认值。standard/hd 为本协议基础值；GPT Image 型号应采用其专属清单。 通用文档建议值：standard, hd, auto；可按所选型号/服务商文档填写其他值。"
+        },
+        {
+          "path": "response_format",
+          "label": "返回格式",
+          "type": "string",
+          "default": "url",
+          "enum": [
+            "url",
+            "b64_json"
+          ],
+          "enabledByDefault": true,
+          "description": "此处为工具建议初始值，不代表供应商默认值。URL 与 Base64 是否可用由当前模型和渠道决定。"
+        },
+        {
+          "path": "style",
+          "label": "图片风格",
+          "type": "string",
+          "enum": [
+            "vivid",
+            "natural"
+          ],
+          "description": "vivid 更生动，natural 更自然；只在型号明确支持时启用。"
+        },
+        {
+          "path": "background",
+          "label": "背景模式",
+          "type": "string",
+          "enum": [
+            "auto",
+            "transparent",
+            "opaque"
+          ],
+          "description": "透明背景只在型号与输出格式支持时启用。"
+        }
+      ]
+    },
+    {
+      "id": "edits-common",
+      "protocols": [
+        "edits"
+      ],
+      "title": "图片编辑 · 单图文件上传",
+      "source": "https://apius.tu-zi.com/docs/api/reference-relay-image-edit",
+      "defaultBody": {
+        "model": "YOUR_MODEL",
+        "prompt": "一只坐在窗边的橘猫，柔和自然光，细腻插画风格",
+        "size": "1024x1024",
+        "n": 1
+      },
+      "fields": [
+        {
+          "path": "model",
+          "label": "模型",
+          "type": "string",
+          "required": true,
+          "default": "YOUR_MODEL",
+          "description": "使用当前服务商和 Key 可用的精确模型名；同名跨站不保证参数兼容。"
+        },
+        {
+          "path": "image",
+          "label": "编辑输入图片",
+          "type": "file",
+          "required": true,
+          "description": "使用上方文件选择器上传真实单张文件；不接受 JSON 本地路径。当前工具文件上限 8 MB。"
+        },
+        {
+          "path": "mask",
+          "label": "PNG 遮罩",
+          "type": "file",
+          "description": "文档定义：透明区域表示需要编辑的位置。",
+          "unsupportedReason": "当前只支持单张 image 上传，尚未接入 mask 文件输入。"
+        },
+        {
+          "path": "prompt",
+          "label": "提示词",
+          "type": "string",
+          "required": true,
+          "default": "一只坐在窗边的橘猫，柔和自然光，细腻插画风格",
+          "description": "生成或编辑指令。"
+        },
+        {
+          "path": "size",
+          "label": "输出尺寸",
+          "type": "string",
+          "default": "1024x1024",
+          "enabledByDefault": true,
+          "description": "此处为工具建议初始值，不代表供应商默认值。本清单为协议基础值，精确型号文档优先。 通用文档建议值：1024x1024, 1536x1024, 1024x1536；可按所选型号/服务商文档填写其他值。"
+        },
+        {
+          "path": "n",
+          "label": "生成张数",
+          "type": "integer",
+          "default": 1,
+          "min": 1,
+          "max": 4,
+          "enabledByDefault": true,
+          "description": "文档上游数量范围为 1–10；本工具每次最多接收 4 张，初始为 1，实际支持取决于模型与渠道。"
+        }
+      ]
+    },
+    {
+      "id": "gemini-common",
+      "protocols": [
+        "gemini"
+      ],
+      "title": "Gemini 原生 · 官方完整请求参数",
+      "source": "https://aistudio.google.com/api-reference/generate-content/generate-content",
+      "defaultBody": {
+        "contents": [
+          {
+            "role": "user",
+            "parts": [
+              {
+                "text": "画一只穿宇航服的猫"
+              }
+            ]
+          }
+        ],
+        "generationConfig": {
+          "responseModalities": [
+            "TEXT",
+            "IMAGE"
+          ],
+          "imageConfig": {
+            "aspectRatio": "1:1",
+            "imageSize": "1K"
+          }
+        }
+      },
+      "fields": [
+        {
+          "path": "contents",
+          "label": "对话与参考素材",
+          "type": "array",
+          "description": "必填；单轮或多轮 contents。parts 可含 text、inlineData、fileData；支持的媒体由所选型号决定。",
+          "required": true,
+          "default": [
+            {
+              "role": "user",
+              "parts": [
+                {
+                  "text": "画一只穿宇航服的猫"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "path": "generationConfig.responseModalities",
+          "label": "返回内容类型",
+          "type": "array",
+          "description": "图片模型通常请求 TEXT 和 IMAGE；必须是该型号支持的组合。",
+          "required": true,
+          "default": [
+            "TEXT",
+            "IMAGE"
+          ],
+          "enabledByDefault": true
+        },
+        {
+          "path": "generationConfig.imageConfig.aspectRatio",
+          "label": "图片宽高比",
+          "type": "string",
+          "description": "14种比例来自官方原生参考；旧型号及转发渠道可能只支持其中一部分。",
+          "default": "1:1",
+          "enum": [
+            "1:1",
+            "1:4",
+            "4:1",
+            "1:8",
+            "8:1",
+            "2:3",
+            "3:2",
+            "3:4",
+            "4:3",
+            "4:5",
+            "5:4",
+            "9:16",
+            "16:9",
+            "21:9"
+          ],
+          "enabledByDefault": true
+        },
+        {
+          "path": "generationConfig.imageConfig.imageSize",
+          "label": "图片分辨率",
+          "type": "string",
+          "description": "官方原生参考列出512/1K/2K/4K；Gemini 3 Pro等旧型号未必支持512。8K仅特定型号扩展。",
+          "default": "1K",
+          "enum": [
+            "512",
+            "1K",
+            "2K",
+            "4K"
+          ],
+          "enabledByDefault": true
+        },
+        {
+          "path": "generationConfig.imageConfig.background",
+          "label": "图片背景",
+          "type": "string",
+          "description": "背景透明模式；只对支持此选项的图片型号有效。",
+          "enum": [
+            "AUTO",
+            "OPAQUE",
+            "TRANSPARENT"
+          ]
+        },
+        {
+          "path": "generationConfig.imageConfig.task",
+          "label": "图片专用任务",
+          "type": "string",
+          "description": "特定型号可使用UPSCALE或SVG_LAYERING；放大需要在contents里提供真实参考图，分层可能只返回SVG文本。默认不发送。"
+        },
+        {
+          "path": "systemInstruction",
+          "label": "系统指令",
+          "type": "object",
+          "description": "Content对象，当前只支持文本。不会替代contents里的用户提示词。"
+        },
+        {
+          "path": "tools",
+          "label": "模型工具",
+          "type": "array",
+          "description": "官方Tool数组，例如Google Search、函数声明或代码执行；仅所选型号支持时使用。本工具读取最终文字和图片，不自动执行客户端函数回调。"
+        },
+        {
+          "path": "toolConfig",
+          "label": "工具配置",
+          "type": "object",
+          "description": "配置请求中已声明的工具，例如函数调用模式；结构以官方ToolConfig为准。"
+        },
+        {
+          "path": "safetySettings",
+          "label": "内容安全设置",
+          "type": "array",
+          "description": "每个类别只允许一项；未设置的类别使用上游默认。数组元素应包含category和threshold。"
+        },
+        {
+          "path": "cachedContent",
+          "label": "已有缓存资源",
+          "type": "string",
+          "description": "填写真实cachedContents/{id}资源名；不会自动创建缓存。"
+        },
+        {
+          "path": "serviceTier",
+          "label": "服务等级",
+          "type": "string",
+          "description": "官方默认standard；可用服务等级取决于型号和账户。",
+          "enum": [
+            "unspecified",
+            "standard",
+            "flex",
+            "priority"
+          ]
+        },
+        {
+          "path": "store",
+          "label": "上游请求记录",
+          "type": "boolean",
+          "description": "控制上游请求的记录行为；不设置时沿用项目配置。不会改变本工具的Key内存策略。"
+        },
+        {
+          "path": "continuationToken",
+          "label": "续写令牌",
+          "type": "string",
+          "description": "只填上次CONTINUATION结果的真实令牌；contents必须与原始对话完全一致。"
+        },
+        {
+          "path": "labels",
+          "label": "请求标签",
+          "type": "object",
+          "description": "标签键以字母开头，键和值最长63字符；可使用safety_identifier标签。不要填API Key。"
+        },
+        {
+          "path": "cacheControl",
+          "label": "请求缓存控制",
+          "type": "object",
+          "description": "与cachedContent并用时要求mode为OFF，否则上游可返回INVALID_ARGUMENT。按官方RequestCacheControl结构填写。"
+        },
+        {
+          "path": "generationConfig.candidateCount",
+          "label": "候选数量",
+          "type": "integer",
+          "description": "上游默认1，具体图片型号可能仅支持1；本工具最多接收4张。",
+          "min": 1,
+          "max": 4
+        },
+        {
+          "path": "generationConfig.stopSequences",
+          "label": "停止序列",
+          "type": "array",
+          "description": "最多5个字符串，首次命中时停止；序列本身不会包含在输出中。"
+        },
+        {
+          "path": "generationConfig.maxOutputTokens",
+          "label": "最大输出Token",
+          "type": "integer",
+          "description": "最大输出Token，默认与最大值因型号而异；较大值可能影响耗时和费用。",
+          "min": 1
+        },
+        {
+          "path": "generationConfig.temperature",
+          "label": "随机程度",
+          "type": "number",
+          "description": "官方范围0–2；Gemini3.6Flash及更新型号不再支持且可能忽略此字段。无统一默认值。",
+          "min": 0,
+          "max": 2
+        },
+        {
+          "path": "generationConfig.topP",
+          "label": "核采样",
+          "type": "number",
+          "description": "累计概率采样参数；值与默认因型号而异。Gemini3.6Flash及更新型号可能忽略。"
+        },
+        {
+          "path": "generationConfig.topK",
+          "label": "Top-K采样",
+          "type": "integer",
+          "description": "候选Token上限；部分型号不允许设置。Gemini3.6Flash及更新型号可能忽略。",
+          "min": 1
+        },
+        {
+          "path": "generationConfig.seed",
+          "label": "随机种子",
+          "type": "integer",
+          "description": "不设置时由上游随机生成；种子不保证跨型号、版本或渠道结果一致。"
+        },
+        {
+          "path": "generationConfig.responseMimeType",
+          "label": "文本响应MIME",
+          "type": "string",
+          "description": "控制候选文本，不是返回图片格式；应按型号与responseModalities兼容性设置。",
+          "enum": [
+            "text/plain",
+            "application/json",
+            "text/x.enum"
+          ]
+        },
+        {
+          "path": "generationConfig.responseJsonSchema",
+          "label": "文本JSON结构",
+          "type": "object",
+          "description": "候选文本的JSON结构要求；图片模型不一定支持与图片输出同时使用。"
+        },
+        {
+          "path": "generationConfig.presencePenalty",
+          "label": "存在惩罚",
+          "type": "number",
+          "description": "调整已经出现过的Token的采样倾向；可用范围因型号而异。"
+        },
+        {
+          "path": "generationConfig.frequencyPenalty",
+          "label": "频率惩罚",
+          "type": "number",
+          "description": "按Token出现频率调整采样；可用范围因型号而异。"
+        },
+        {
+          "path": "generationConfig.responseLogprobs",
+          "label": "返回Token概率",
+          "type": "boolean",
+          "description": "开启候选输出的Token概率信息，是否支持由型号决定。"
+        },
+        {
+          "path": "generationConfig.logprobs",
+          "label": "概率候选数",
+          "type": "integer",
+          "description": "仅responseLogprobs=true有效，官方范围0–20。",
+          "min": 0,
+          "max": 20,
+          "condition": {
+            "path": "generationConfig.responseLogprobs",
+            "equals": true
+          }
+        },
+        {
+          "path": "generationConfig.enableEnhancedCivicAnswers",
+          "label": "增强公共事务回答",
+          "type": "boolean",
+          "description": "部分型号才支持，与图片质量没有直接对应关系。"
+        },
+        {
+          "path": "generationConfig.thinkingConfig",
+          "label": "思考配置",
+          "type": "object",
+          "description": "按型号设置thinkingBudget、thinkingLevel等；不支持思考配置的型号会报错，不提供通用虚构默认值。"
+        },
+        {
+          "path": "generationConfig.mediaResolution",
+          "label": "输入媒体解析档位",
+          "type": "string",
+          "description": "输入媒体解析选项，取值与支持范围依具体型号。"
+        },
+        {
+          "path": "generationConfig.enableAffectiveDialog",
+          "label": "情感适应对话",
+          "type": "boolean",
+          "description": "仅所选型号支持时启用，与图片清晰度无直接对应关系。"
+        },
+        {
+          "path": "generationConfig.responseFormat",
+          "label": "分模态输出配置",
+          "type": "object",
+          "description": "原生ResponseFormatConfig，可按模态配置文本/音频/图片；该字段兼容性以型号和渠道为准。"
+        },
+        {
+          "path": "generationConfig.speechConfig",
+          "label": "语音输出配置",
+          "type": "object",
+          "description": "官方通用语音配置，不是图片参数。",
+          "unsupportedReason": "当前工具不解析音频输出。"
+        },
+        {
+          "path": "generationConfig.translationConfig",
+          "label": "实时翻译配置",
+          "type": "object",
+          "description": "官方注明只适用于Live API；不支持当前generateContent路径。",
+          "unsupportedReason": "当前是普通generateContent图片接口，不是Live WebSocket。"
+        },
+        {
+          "path": "generationConfig.audioTranscriptionConfig",
+          "label": "音频转写配置",
+          "type": "object",
+          "description": "官方通用音频转写配置，不是图片参数。",
+          "unsupportedReason": "当前工具未接音频转写。"
+        }
+      ]
+    },
+    {
+      "id": "seedream-common",
+      "protocols": [
+        "seedream"
+      ],
+      "title": "Seedream 原生 · 基础（5.5 另有完整清单）",
+      "source": "https://apius.tu-zi.com/docs/api/images",
+      "defaultBody": {
+        "model": "YOUR_MODEL",
+        "prompt": "一只坐在窗边的橘猫，柔和自然光，细腻插画风格",
+        "response_format": "url",
+        "stream": false
+      },
+      "fields": [
+        {
+          "path": "model",
+          "label": "模型",
+          "type": "string",
+          "required": true,
+          "default": "YOUR_MODEL",
+          "description": "使用当前服务商和 Key 可用的精确模型名；同名跨站不保证参数兼容。"
+        },
+        {
+          "path": "prompt",
+          "label": "提示词",
+          "type": "string",
+          "required": true,
+          "default": "一只坐在窗边的橘猫，柔和自然光，细腻插画风格",
+          "description": "生成或编辑指令。"
+        },
+        {
+          "path": "size",
+          "label": "输出尺寸",
+          "type": "string",
+          "description": "按精确 Seedream 型号文档填写分辨率档位或宽x高；不可跨版本套用。"
+        },
+        {
+          "path": "response_format",
+          "label": "返回格式",
+          "type": "string",
+          "default": "url",
+          "enum": [
+            "url",
+            "b64_json"
+          ],
+          "enabledByDefault": true,
+          "description": "按型号核实 URL/Base64 支持。"
+        },
+        {
+          "path": "stream",
+          "label": "流式响应",
+          "type": "boolean",
+          "default": false,
+          "enum": [
+            false
+          ],
+          "enabledByDefault": true,
+          "description": "当前工具只支持完整 JSON 响应；真实流式未接入。"
+        }
+      ]
+    },
+    {
+      "id": "bfl-common",
+      "protocols": [
+        "bfl"
+      ],
+      "title": "FLUX 3 原生 · 异步图片",
+      "source": "https://apius.tu-zi.com/docs/api/reference-relay-bfl-image",
+      "defaultBody": {
+        "prompt": "一只坐在窗边的橘猫，柔和自然光，细腻插画风格",
+        "width": 1024,
+        "height": 1024,
+        "prompt_upsampling": false,
+        "safety_tolerance": 2,
+        "output_format": "jpeg"
+      },
+      "fields": [
+        {
+          "path": "prompt",
+          "label": "提示词",
+          "type": "string",
+          "required": true,
+          "default": "一只坐在窗边的橘猫，柔和自然光，细腻插画风格",
+          "description": "生成或编辑指令。"
+        },
+        {
+          "path": "width",
+          "label": "宽度",
+          "type": "integer",
+          "default": 1024,
+          "min": 256,
+          "max": 1440,
+          "enabledByDefault": true,
+          "description": "须为 32 的倍数；文档说明未传时站点使用 1024。"
+        },
+        {
+          "path": "height",
+          "label": "高度",
+          "type": "integer",
+          "default": 1024,
+          "min": 256,
+          "max": 1440,
+          "enabledByDefault": true,
+          "description": "须为 32 的倍数；文档说明未传时站点使用 1024。"
+        },
+        {
+          "path": "prompt_upsampling",
+          "label": "增强提示词",
+          "type": "boolean",
+          "default": false,
+          "enabledByDefault": true,
+          "description": "此处为工具建议初始值，不代表供应商默认值。"
+        },
+        {
+          "path": "seed",
+          "label": "随机种子",
+          "type": "integer",
+          "min": 0,
+          "max": 4294967295,
+          "description": "可选；省略交由上游决定，未杜撰固定默认种子。"
+        },
+        {
+          "path": "safety_tolerance",
+          "label": "审核等级",
+          "type": "integer",
+          "default": 2,
+          "min": 0,
+          "max": 6,
+          "enabledByDefault": true,
+          "description": "此处为工具建议初始值，不代表供应商默认值。0 最严格；模型与渠道仍需支持。"
+        },
+        {
+          "path": "output_format",
+          "label": "输出图片格式",
+          "type": "string",
+          "default": "jpeg",
+          "enum": [
+            "jpeg",
+            "png",
+            "webp"
+          ],
+          "enabledByDefault": true,
+          "description": "此处为工具建议初始值，不代表供应商默认值。"
+        },
+        {
+          "path": "model",
+          "label": "可选模型标识",
+          "type": "string",
+          "enum": [
+            "flux-3-image"
+          ],
+          "description": "此参考页仅明确 flux-3-image；路由已包含模型，默认不额外传 model。其他型号应核对各自原生协议。"
+        }
+      ]
+    },
+    {
+      "id": "async-common",
+      "protocols": [
+        "async"
+      ],
+      "title": "异步图片 · 非视频参数",
+      "source": "https://apius.tu-zi.com/docs/api/reference-relay-image-generation-async",
+      "defaultBody": {
+        "model": "YOUR_MODEL",
+        "prompt": "一只坐在窗边的橘猫，柔和自然光，细腻插画风格",
+        "size": "1024x1024",
+        "n": 1,
+        "quality": "auto",
+        "response_format": "url"
+      },
+      "fields": [
+        {
+          "path": "model",
+          "label": "模型",
+          "type": "string",
+          "required": true,
+          "default": "YOUR_MODEL",
+          "description": "使用当前服务商和 Key 可用的精确模型名；同名跨站不保证参数兼容。"
+        },
+        {
+          "path": "prompt",
+          "label": "提示词",
+          "type": "string",
+          "required": true,
+          "default": "一只坐在窗边的橘猫，柔和自然光，细腻插画风格",
+          "description": "生成或编辑指令。"
+        },
+        {
+          "path": "size",
+          "label": "输出尺寸",
+          "type": "string",
+          "default": "1024x1024",
+          "enabledByDefault": true,
+          "description": "此处为工具建议初始值，不代表供应商默认值。本清单为协议基础值，精确型号文档优先。 通用文档建议值：1024x1024, 1536x1024, 1024x1536, 512x512, 256x256；可按所选型号/服务商文档填写其他值。"
+        },
+        {
+          "path": "n",
+          "label": "生成张数",
+          "type": "integer",
+          "default": 1,
+          "min": 1,
+          "max": 4,
+          "enabledByDefault": true,
+          "description": "文档上游数量范围为 1–10；本工具每次最多接收 4 张，初始为 1，实际支持取决于模型与渠道。"
+        },
+        {
+          "path": "quality",
+          "label": "质量",
+          "type": "string",
+          "default": "auto",
+          "enabledByDefault": true,
+          "description": "此处为工具建议初始值，不代表供应商默认值。standard/hd 为本协议基础值；GPT Image 型号应采用其专属清单。 通用文档建议值：standard, hd, auto；可按所选型号/服务商文档填写其他值。"
+        },
+        {
+          "path": "response_format",
+          "label": "返回格式",
+          "type": "string",
+          "default": "url",
+          "enum": [
+            "url"
+          ],
+          "enabledByDefault": true,
+          "description": "此异步入口文档说明强制 URL 输出；参数表同时列 b64_json 有歧义，当前仅允许 url。"
+        },
+        {
+          "path": "style",
+          "label": "图片风格",
+          "type": "string",
+          "enum": [
+            "vivid",
+            "natural"
+          ],
+          "description": "vivid 更生动，natural 更自然；只在型号明确支持时启用。"
+        },
+        {
+          "path": "background",
+          "label": "背景模式",
+          "type": "string",
+          "enum": [
+            "auto",
+            "transparent",
+            "opaque"
+          ],
+          "description": "透明背景只在型号与输出格式支持时启用。"
+        }
+      ]
+    },
+    {
+      "id": "mj-imagine-common",
+      "protocols": [
+        "mj_imagine"
+      ],
+      "title": "Midjourney · 绘图",
+      "source": "https://apius.tu-zi.com/docs/api/reference-relay-midjourney",
+      "defaultBody": {
+        "prompt": "一只坐在窗边的橘猫，柔和自然光，细腻插画风格"
+      },
+      "fields": [
+        {
+          "path": "prompt",
+          "label": "提示词",
+          "type": "string",
+          "required": true,
+          "default": "一只坐在窗边的橘猫，柔和自然光，细腻插画风格",
+          "description": "生成或编辑指令。"
+        },
+        {
+          "path": "state",
+          "label": "调用方状态",
+          "type": "string",
+          "description": "可选自定义状态标识；不提供通用幂等保证。"
+        }
+      ]
+    },
+    {
+      "id": "mj_upscale-common",
+      "protocols": [
+        "mj_upscale"
+      ],
+      "title": "Midjourney · U1 按钮放大",
+      "source": "https://apius.tu-zi.com/docs/api/reference-relay-mj-button-upscale",
+      "defaultBody": {},
+      "fields": [
+        {
+          "path": "taskId",
+          "label": "真实源任务 ID",
+          "type": "string",
+          "required": true,
+          "description": "使用同一账号实际返回的源任务 ID；先查询确认任务成功，保持账号、模式和渠道一致。无伪默认值。"
+        },
+        {
+          "path": "customId",
+          "label": "真实按钮 customId",
+          "type": "string",
+          "required": true,
+          "description": "从该源任务 buttons 中完整复制label=U1按钮的 customId，不能自行拼接或使用占位符。"
+        },
+        {
+          "path": "state",
+          "label": "调用方状态",
+          "type": "string",
+          "description": "可选自定义状态标识；不提供通用幂等保证。"
+        }
+      ]
+    },
+    {
+      "id": "mj_variation-common",
+      "protocols": [
+        "mj_variation"
+      ],
+      "title": "Midjourney · 高变化按钮",
+      "source": "https://apius.tu-zi.com/docs/api/reference-relay-midjourney-high-variation",
+      "defaultBody": {},
+      "fields": [
+        {
+          "path": "taskId",
+          "label": "真实源任务 ID",
+          "type": "string",
+          "required": true,
+          "description": "使用同一账号实际返回的源任务 ID；先查询确认任务成功，保持账号、模式和渠道一致。无伪默认值。"
+        },
+        {
+          "path": "customId",
+          "label": "真实按钮 customId",
+          "type": "string",
+          "required": true,
+          "description": "从该源任务 buttons 中完整复制高变化按钮的 customId，不能自行拼接或使用占位符。"
+        },
+        {
+          "path": "state",
+          "label": "调用方状态",
+          "type": "string",
+          "description": "可选自定义状态标识；不提供通用幂等保证。"
+        }
+      ]
+    },
+    {
+      "id": "mj_pan-common",
+      "protocols": [
+        "mj_pan"
+      ],
+      "title": "Midjourney · 扩图按钮",
+      "source": "https://apius.tu-zi.com/docs/api/reference-relay-midjourney-pan",
+      "defaultBody": {},
+      "fields": [
+        {
+          "path": "taskId",
+          "label": "真实源任务 ID",
+          "type": "string",
+          "required": true,
+          "description": "使用同一账号实际返回的源任务 ID；先查询确认任务成功，保持账号、模式和渠道一致。无伪默认值。"
+        },
+        {
+          "path": "customId",
+          "label": "真实按钮 customId",
+          "type": "string",
+          "required": true,
+          "description": "从该源任务 buttons 中完整复制所需扩图方向按钮的 customId，不能自行拼接或使用占位符。"
+        },
+        {
+          "path": "state",
+          "label": "调用方状态",
+          "type": "string",
+          "description": "可选自定义状态标识；不提供通用幂等保证。"
+        }
+      ]
+    },
+    {
+      "id": "chat-common",
+      "protocols": [
+        "chat"
+      ],
+      "title": "Chat 图片兼容 · Chat 文档字段",
+      "source": "https://apius.tu-zi.com/docs/api/reference-relay-openai",
+      "defaultBody": {
+        "model": "YOUR_MODEL",
+        "messages": [
+          {
+            "role": "user",
+            "content": "一只坐在窗边的橘猫，柔和自然光，细腻插画风格"
+          }
+        ],
+        "stream": false,
+        "n": 1,
+        "temperature": 0.7
+      },
+      "fields": [
+        {
+          "path": "model",
+          "label": "模型",
+          "type": "string",
+          "required": true,
+          "default": "YOUR_MODEL",
+          "description": "使用当前服务商和 Key 可用的精确模型名；同名跨站不保证参数兼容。"
+        },
+        {
+          "path": "messages",
+          "label": "对话消息",
+          "type": "array",
+          "required": true,
+          "default": [
+            {
+              "role": "user",
+              "content": "一只坐在窗边的橘猫，柔和自然光，细腻插画风格"
+            }
+          ],
+          "description": "至少一条 user 消息；内容可以是文本或当前型号支持的多模态内容块。"
+        },
+        {
+          "path": "stream",
+          "label": "流式响应",
+          "type": "boolean",
+          "default": false,
+          "enum": [
+            false
+          ],
+          "enabledByDefault": true,
+          "description": "工具尚未实现真实 SSE，当前只允许 false，不会伪装为流式。"
+        },
+        {
+          "path": "temperature",
+          "label": "随机性",
+          "type": "number",
+          "default": 0.7,
+          "min": 0,
+          "max": 2,
+          "enabledByDefault": true,
+          "description": "此处为工具建议初始值，不代表供应商默认值。通常只调整 temperature 或 top_p 之一；依型号支持。"
+        },
+        {
+          "path": "max_tokens",
+          "label": "输出 token 上限",
+          "type": "integer",
+          "default": 512,
+          "min": 1,
+          "max": 128000,
+          "description": "此处为工具建议初始值，不代表供应商默认值。本字段未默认发送；图片 Base64 或 SVG 可能需要更大预算，过小会截断，按型号与费用上限设置。"
+        },
+        {
+          "path": "top_p",
+          "label": "累计采样概率",
+          "type": "number",
+          "default": 1,
+          "min": 0,
+          "max": 1,
+          "description": "此处为工具建议初始值，不代表供应商默认值。建议与 temperature 二选一调整。"
+        },
+        {
+          "path": "frequency_penalty",
+          "label": "频次惩罚",
+          "type": "number",
+          "default": 0,
+          "min": -2,
+          "max": 2,
+          "description": "此处为工具建议初始值，不代表供应商默认值。正值减少重复，负值增加重复；依型号支持。"
+        },
+        {
+          "path": "presence_penalty",
+          "label": "出现惩罚",
+          "type": "number",
+          "default": 0,
+          "min": -2,
+          "max": 2,
+          "description": "此处为工具建议初始值，不代表供应商默认值。正值鼓励新内容；依型号支持。"
+        },
+        {
+          "path": "messages.0.role",
+          "label": "首条消息角色",
+          "type": "string",
+          "default": "user",
+          "enum": [
+            "system",
+            "developer",
+            "user",
+            "assistant",
+            "tool"
+          ],
+          "description": "对应文档 messages[].role；其余消息在 messages 数组内编辑，角色支持由型号决定。"
+        },
+        {
+          "path": "messages.0.content",
+          "label": "首条消息内容",
+          "type": "string",
+          "description": "对应文档 messages[].content，可选文字或当前型号支持的多模态数组；工具消息 null 可在 messages 完整数组中编辑。",
+          "types": [
+            "string",
+            "array"
+          ]
+        },
+        {
+          "path": "tools",
+          "label": "工具声明",
+          "type": "array",
+          "description": "仅当模型支持工具调用时配置函数声明；本工具不执行返回的工具调用，只有有效图片或 SVG 才算成功。"
+        },
+        {
+          "path": "tool_choice",
+          "label": "工具选择策略",
+          "type": "string",
+          "description": "工具选择可为字符串或对象，须与 tools 和当前型号能力匹配；本工具不执行工具调用。",
+          "types": [
+            "string",
+            "object"
+          ]
+        },
+        {
+          "path": "response_format",
+          "label": "结构化输出",
+          "type": "object",
+          "description": "json_object/json_schema 等依型号支持；图片输出不等于自动支持结构化输出。"
+        },
+        {
+          "path": "stream_options",
+          "label": "流式附加配置",
+          "type": "object",
+          "description": "文档提供 include_usage 等；只在真实流式时有效。",
+          "unsupportedReason": "当前未接入真实 SSE；非流式不发送 stream_options。"
+        },
+        {
+          "path": "n",
+          "label": "候选数量",
+          "type": "integer",
+          "default": 1,
+          "min": 1,
+          "max": 4,
+          "enabledByDefault": true,
+          "description": "文档依模型支持；本工具最多接收 4 张结果，初始 1。候选数与每个候选图片数不一定相同。"
+        },
+        {
+          "path": "stop",
+          "label": "停止序列",
+          "type": "array",
+          "description": "停止序列可为字符串数组或单字符串，支持情况依型号。",
+          "types": [
+            "array",
+            "string"
+          ]
+        },
+        {
+          "path": "seed",
+          "label": "采样种子",
+          "type": "number",
+          "description": "可选，不保证跨型号或版本可复现；未杜撰默认值。"
+        },
+        {
+          "path": "logit_bias",
+          "label": "Token 偏置",
+          "type": "object",
+          "description": "token ID 到偏置的映射，须上游支持。"
+        },
+        {
+          "path": "modalities",
+          "label": "输出模态",
+          "type": "array",
+          "description": "只在当前图片模型明确支持时配置；文档示例 text/audio 不能推断所有型号支持 image。本工具不处理音频结果。"
+        },
+        {
+          "path": "audio",
+          "label": "音频配置",
+          "type": "object",
+          "description": "文档 voice/format 因型号而异。",
+          "unsupportedReason": "本面板只处理图片或安全 SVG，不读取音频结果。"
+        },
+        {
+          "path": "enable_search",
+          "label": "兼容联网搜索",
+          "type": "boolean",
+          "description": "千问兼容开关，仅依模型和渠道支持；不会据此给图片补造来源证据。"
+        }
+      ]
+    },
+    {
+      "id": "svg-common",
+      "protocols": [
+        "svg"
+      ],
+      "title": "Chat 安全 SVG 文本 · Chat 文档字段",
+      "source": "https://apius.tu-zi.com/docs/api/reference-relay-openai",
+      "defaultBody": {
+        "model": "YOUR_MODEL",
+        "messages": [
+          {
+            "role": "user",
+            "content": "Return only a standalone safe SVG of a cat, no scripts, no external resources."
+          }
+        ],
+        "stream": false,
+        "n": 1,
+        "temperature": 0.7
+      },
+      "fields": [
+        {
+          "path": "model",
+          "label": "模型",
+          "type": "string",
+          "required": true,
+          "default": "YOUR_MODEL",
+          "description": "使用当前服务商和 Key 可用的精确模型名；同名跨站不保证参数兼容。"
+        },
+        {
+          "path": "messages",
+          "label": "对话消息",
+          "type": "array",
+          "required": true,
+          "default": [
+            {
+              "role": "user",
+              "content": "Return only a standalone safe SVG of a cat, no scripts, no external resources."
+            }
+          ],
+          "description": "至少一条 user 消息；内容可以是文本或当前型号支持的多模态内容块。"
+        },
+        {
+          "path": "stream",
+          "label": "流式响应",
+          "type": "boolean",
+          "default": false,
+          "enum": [
+            false
+          ],
+          "enabledByDefault": true,
+          "description": "工具尚未实现真实 SSE，当前只允许 false，不会伪装为流式。"
+        },
+        {
+          "path": "temperature",
+          "label": "随机性",
+          "type": "number",
+          "default": 0.7,
+          "min": 0,
+          "max": 2,
+          "enabledByDefault": true,
+          "description": "此处为工具建议初始值，不代表供应商默认值。通常只调整 temperature 或 top_p 之一；依型号支持。"
+        },
+        {
+          "path": "max_tokens",
+          "label": "输出 token 上限",
+          "type": "integer",
+          "default": 512,
+          "min": 1,
+          "max": 128000,
+          "description": "此处为工具建议初始值，不代表供应商默认值。本字段未默认发送；图片 Base64 或 SVG 可能需要更大预算，过小会截断，按型号与费用上限设置。"
+        },
+        {
+          "path": "top_p",
+          "label": "累计采样概率",
+          "type": "number",
+          "default": 1,
+          "min": 0,
+          "max": 1,
+          "description": "此处为工具建议初始值，不代表供应商默认值。建议与 temperature 二选一调整。"
+        },
+        {
+          "path": "frequency_penalty",
+          "label": "频次惩罚",
+          "type": "number",
+          "default": 0,
+          "min": -2,
+          "max": 2,
+          "description": "此处为工具建议初始值，不代表供应商默认值。正值减少重复，负值增加重复；依型号支持。"
+        },
+        {
+          "path": "presence_penalty",
+          "label": "出现惩罚",
+          "type": "number",
+          "default": 0,
+          "min": -2,
+          "max": 2,
+          "description": "此处为工具建议初始值，不代表供应商默认值。正值鼓励新内容；依型号支持。"
+        },
+        {
+          "path": "messages.0.role",
+          "label": "首条消息角色",
+          "type": "string",
+          "default": "user",
+          "enum": [
+            "system",
+            "developer",
+            "user",
+            "assistant",
+            "tool"
+          ],
+          "description": "对应文档 messages[].role；其余消息在 messages 数组内编辑，角色支持由型号决定。"
+        },
+        {
+          "path": "messages.0.content",
+          "label": "首条消息内容",
+          "type": "string",
+          "description": "对应文档 messages[].content，可选文字或当前型号支持的多模态数组；工具消息 null 可在 messages 完整数组中编辑。",
+          "types": [
+            "string",
+            "array"
+          ]
+        },
+        {
+          "path": "tools",
+          "label": "工具声明",
+          "type": "array",
+          "description": "仅当模型支持工具调用时配置函数声明；本工具不执行返回的工具调用，只有有效图片或 SVG 才算成功。"
+        },
+        {
+          "path": "tool_choice",
+          "label": "工具选择策略",
+          "type": "string",
+          "description": "工具选择可为字符串或对象，须与 tools 和当前型号能力匹配；本工具不执行工具调用。",
+          "types": [
+            "string",
+            "object"
+          ]
+        },
+        {
+          "path": "response_format",
+          "label": "结构化输出",
+          "type": "object",
+          "description": "json_object/json_schema 等依型号支持；图片输出不等于自动支持结构化输出。"
+        },
+        {
+          "path": "stream_options",
+          "label": "流式附加配置",
+          "type": "object",
+          "description": "文档提供 include_usage 等；只在真实流式时有效。",
+          "unsupportedReason": "当前未接入真实 SSE；非流式不发送 stream_options。"
+        },
+        {
+          "path": "n",
+          "label": "候选数量",
+          "type": "integer",
+          "default": 1,
+          "min": 1,
+          "max": 4,
+          "enabledByDefault": true,
+          "description": "文档依模型支持；本工具最多接收 4 张结果，初始 1。候选数与每个候选图片数不一定相同。"
+        },
+        {
+          "path": "stop",
+          "label": "停止序列",
+          "type": "array",
+          "description": "停止序列可为字符串数组或单字符串，支持情况依型号。",
+          "types": [
+            "array",
+            "string"
+          ]
+        },
+        {
+          "path": "seed",
+          "label": "采样种子",
+          "type": "number",
+          "description": "可选，不保证跨型号或版本可复现；未杜撰默认值。"
+        },
+        {
+          "path": "logit_bias",
+          "label": "Token 偏置",
+          "type": "object",
+          "description": "token ID 到偏置的映射，须上游支持。"
+        },
+        {
+          "path": "modalities",
+          "label": "输出模态",
+          "type": "array",
+          "description": "只在当前图片模型明确支持时配置；文档示例 text/audio 不能推断所有型号支持 image。本工具不处理音频结果。"
+        },
+        {
+          "path": "audio",
+          "label": "音频配置",
+          "type": "object",
+          "description": "文档 voice/format 因型号而异。",
+          "unsupportedReason": "本面板只处理图片或安全 SVG，不读取音频结果。"
+        },
+        {
+          "path": "enable_search",
+          "label": "兼容联网搜索",
+          "type": "boolean",
+          "description": "千问兼容开关，仅依模型和渠道支持；不会据此给图片补造来源证据。"
+        }
+      ]
+    },
+    {
+      "id": "seedream-55",
+      "protocols": [
+        "seedream",
+        "images"
+      ],
+      "title": "Seedream 5.5 · 全部 14 项参数",
+      "source": "https://apius.tu-zi.com/docs/use-cases/seedream55",
+      "defaultBody": {
+        "model": "doubao-seedream-5-5-261028",
+        "prompt": "一只坐在窗边的橘猫，柔和自然光，细腻插画风格",
+        "size": "1K",
+        "response_format": "url",
+        "stream": false,
+        "layer_decomposition": false,
+        "output_format": "png",
+        "background": "auto"
+      },
+      "fields": [
+        {
+          "path": "model",
+          "label": "模型",
+          "type": "string",
+          "required": true,
+          "default": "doubao-seedream-5-5-261028",
+          "description": "使用当前服务商和 Key 可用的精确模型名；同名跨站不保证参数兼容。"
+        },
+        {
+          "path": "prompt",
+          "label": "提示词",
+          "type": "string",
+          "required": false,
+          "default": "一只坐在窗边的橘猫，柔和自然光，细腻插画风格",
+          "description": "生成或编辑指令。"
+        },
+        {
+          "path": "size",
+          "label": "输出尺寸",
+          "type": "string",
+          "default": "1K",
+          "enabledByDefault": true,
+          "description": "工具初始 1K；普通生图支持 1K/1.5K/2K 或宽x高，auto 仅拆图。宽高比 1:16–16:1。快速上手总像素上限 8294400 与旧指南 4624220 不一致，按当前分组核实，不在本工具假定统一上限。"
+        },
+        {
+          "path": "response_format",
+          "label": "返回格式",
+          "type": "string",
+          "default": "url",
+          "enum": [
+            "url",
+            "b64_json"
+          ],
+          "enabledByDefault": true,
+          "description": "文档说明省略时默认 url；拆图优先 URL，避免过大 Base64 响应。"
+        },
+        {
+          "path": "stream",
+          "label": "流式响应",
+          "type": "boolean",
+          "default": false,
+          "enum": [
+            false
+          ],
+          "enabledByDefault": true,
+          "description": "Seedream 5.5 仅支持非流式，省略或明确 false。"
+        },
+        {
+          "path": "image",
+          "label": "参考图片",
+          "type": "array",
+          "description": "真实图片 URL/Base64 的数组或单字符串，普通生图最多 10 张；拆图必须恰好一张。不能填写本地路径或占位 URL。",
+          "types": [
+            "array",
+            "string"
+          ]
+        },
+        {
+          "path": "layer_decomposition",
+          "label": "图层拆分",
+          "type": "boolean",
+          "default": false,
+          "enabledByDefault": true,
+          "description": "工具初始关闭；开启必须一张真实输入图片，不能传 background，且显式限制 max_images 为 2–4。"
+        },
+        {
+          "path": "output_format",
+          "label": "输出图片格式",
+          "type": "string",
+          "default": "png",
+          "enum": [
+            "png",
+            "jpeg"
+          ],
+          "enabledByDefault": true,
+          "description": "指南说明默认 png；透明背景必须 PNG。拆图此字段只控制底图，各图层固定 PNG。"
+        },
+        {
+          "path": "background",
+          "label": "背景模式",
+          "type": "string",
+          "default": "auto",
+          "enum": [
+            "auto",
+            "opaque",
+            "transparent"
+          ],
+          "enabledByDefault": true,
+          "condition": {
+            "path": "layer_decomposition",
+            "equals": false
+          },
+          "description": "指南说明默认 auto；拆图禁止本字段，transparent 不能搭配 jpeg。"
+        },
+        {
+          "path": "watermark",
+          "label": "输出水印",
+          "type": "boolean",
+          "description": "公开指南示例支持 false；未声明上游默认值，默认不发送。"
+        },
+        {
+          "path": "optimize_prompt_options.mode",
+          "label": "提示词优化模式",
+          "type": "string",
+          "description": "文档列出该字段，但明确不支持 fast；仅在当前型号文档明确支持时填写，未猜测枚举或默认值。"
+        },
+        {
+          "path": "layer_decomposition_options.max_images",
+          "label": "拆图结果上限",
+          "type": "integer",
+          "default": 2,
+          "min": 2,
+          "max": 4,
+          "condition": {
+            "path": "layer_decomposition",
+            "equals": true
+          },
+          "description": "上游 2–100，默认 30（含底图）；工具最多接收 4 张，因此开启拆图必须显式设置 2–4，工具建议 2，避免默认 30。"
+        },
+        {
+          "path": "layer_decomposition_options.text_recognition",
+          "label": "拆图富文本 OCR",
+          "type": "boolean",
+          "default": false,
+          "condition": {
+            "path": "layer_decomposition",
+            "equals": true
+          },
+          "description": "文档默认 false；只识别受支持的规整文字，显式 false 也必须保留。"
+        },
+        {
+          "path": "safety_identifier",
+          "label": "安全用户标识",
+          "type": "string",
+          "description": "可选稳定用户哈希，最多 64 个可打印 ASCII 字符；不填写真实敏感标识或伪默认值。"
+        }
+      ],
+      "modelPattern": "^doubao-seedream-5-5-261028$",
+      "requestFormats": [
+        "auto",
+        "images"
+      ]
+    },
+    {
+      "id": "gpt-image-2",
+      "protocols": [
+        "images"
+      ],
+      "title": "GPT Image 2 · 全部 7 项参数",
+      "source": "https://apius.tu-zi.com/pricing",
+      "defaultBody": {
+        "model": "YOUR_MODEL",
+        "prompt": "一只坐在窗边的橘猫，柔和自然光，细腻插画风格",
+        "size": "1024x1024",
+        "n": 1,
+        "quality": "low",
+        "output_format": "png",
+        "background": "auto"
+      },
+      "fields": [
+        {
+          "path": "model",
+          "label": "模型",
+          "type": "string",
+          "required": true,
+          "default": "YOUR_MODEL",
+          "description": "使用当前服务商和 Key 可用的精确模型名；同名跨站不保证参数兼容。"
+        },
+        {
+          "path": "prompt",
+          "label": "提示词",
+          "type": "string",
+          "required": true,
+          "default": "一只坐在窗边的橘猫，柔和自然光，细腻插画风格",
+          "description": "生成或编辑指令。"
+        },
+        {
+          "path": "size",
+          "label": "输出尺寸",
+          "type": "string",
+          "default": "1024x1024",
+          "enabledByDefault": true,
+          "description": "模型快速上手初始 1024x1024；实际可用尺寸受分组和渠道影响。 官方原生也支持约束范围内的16倍数自定义尺寸，具体分组可能限制或重采样。"
+        },
+        {
+          "path": "n",
+          "label": "生成张数",
+          "type": "integer",
+          "default": 1,
+          "min": 1,
+          "max": 4,
+          "enabledByDefault": true,
+          "description": "文档上游数量范围为 1–10；本工具每次最多接收 4 张，初始为 1，实际支持取决于模型与渠道。"
+        },
+        {
+          "path": "quality",
+          "label": "图片质量",
+          "type": "string",
+          "default": "low",
+          "enum": [
+            "auto",
+            "low",
+            "medium",
+            "high"
+          ],
+          "enabledByDefault": true,
+          "description": "使用 GPT Image 型号质量枚举，不使用 standard/hd。low 为该快速上手初始值，非跨渠道保证。"
+        },
+        {
+          "path": "background",
+          "label": "背景模式",
+          "type": "string",
+          "enum": [
+            "auto",
+            "transparent",
+            "opaque"
+          ],
+          "description": "透明背景需要模型与输出格式支持。",
+          "default": "auto",
+          "enabledByDefault": true
+        },
+        {
+          "path": "output_format",
+          "label": "输出图片格式",
+          "type": "string",
+          "default": "png",
+          "enum": [
+            "png",
+            "jpeg",
+            "webp"
+          ],
+          "enabledByDefault": true,
+          "description": "该型号快速上手初始 png；不把 response_format 当作同一字段。"
+        }
+      ],
+      "modelPattern": "^gpt-image-2$",
+      "requestFormats": [
+        "auto",
+        "images"
+      ]
+    },
+    {
+      "id": "gpt-sunburst-flare",
+      "protocols": [
+        "images"
+      ],
+      "modelPattern": "^gpt-image-2\\.[56](?:[-.].*)?$",
+      "title": "GPT Image 2.5/2.6 · 官方完整参数（兼容站按分组）",
+      "source": "https://developers.openai.com/api/reference/resources/images/methods/generate",
+      "defaultBody": {
+        "model": "YOUR_MODEL",
+        "prompt": "一只坐在窗边的橘猫，柔和自然光，细腻插画风格",
+        "size": "1024x1024",
+        "quality": "auto",
+        "output_format": "png",
+        "background": "auto",
+        "moderation": "auto",
+        "n": 1
+      },
+      "fields": [
+        {
+          "path": "model",
+          "label": "模型",
+          "type": "string",
+          "required": true,
+          "default": "YOUR_MODEL",
+          "description": "精确 GPT Image 2.5/2.6 Sunburst 或 Flare 型号；兼容站同名路由可能有分组差异，官方字段不保证该站逐项透传。"
+        },
+        {
+          "path": "prompt",
+          "label": "提示词",
+          "type": "string",
+          "required": true,
+          "default": "一只坐在窗边的橘猫，柔和自然光，细腻插画风格",
+          "description": "官方最大 32,000 字符；生成或编辑目标的文字说明。"
+        },
+        {
+          "path": "background",
+          "label": "背景模式",
+          "type": "string",
+          "default": "auto",
+          "enum": [
+            "auto",
+            "opaque",
+            "transparent"
+          ],
+          "enabledByDefault": true,
+          "description": "官方默认 auto。透明背景须受支持型号及 png/webp；第三方站需核实透明通道支持。",
+          "nullable": true
+        },
+        {
+          "path": "complexity",
+          "label": "规划复杂度",
+          "type": "string",
+          "enum": [
+            "low",
+            "medium",
+            "high"
+          ],
+          "description": "独立控制图片规划计算量；省略采用模型配置，官方未给固定默认值。SVG 时控制参考图规划，与 SVG 作者推理独立。",
+          "nullable": true
+        },
+        {
+          "path": "frame_count",
+          "label": "GIF 帧数",
+          "type": "integer",
+          "default": 9,
+          "min": 2,
+          "max": 16,
+          "condition": {
+            "path": "output_format",
+            "equals": "gif"
+          },
+          "description": "官方仅 GIF，有预览权限且渠道支持才可用；上游默认9，范围2–16。GIF不支持真实流式、partial_images、mask或自定义压缩，并有型号专属尺寸限制。结果独立下载，不进入位图来源/超分检测；附加分镜仍受单次最多4结果限制。",
+          "nullable": true
+        },
+        {
+          "path": "frame_duration_ms",
+          "label": "GIF 每帧时长（毫秒）",
+          "type": "integer",
+          "default": 200,
+          "min": 20,
+          "condition": {
+            "path": "output_format",
+            "equals": "gif"
+          },
+          "description": "官方仅 GIF，默认200、最小20；输出舍入到10ms，编码每帧至多655350ms。GIF独立下载，需上游预览权限和渠道支持，不进入位图检测。",
+          "nullable": true
+        },
+        {
+          "path": "moderation",
+          "label": "内容审核等级",
+          "type": "string",
+          "default": "auto",
+          "enum": [
+            "auto",
+            "low"
+          ],
+          "enabledByDefault": true,
+          "description": "官方默认 auto，low 为较宽松过滤；当前站点和上游仍执行其审核要求。",
+          "nullable": true
+        },
+        {
+          "path": "n",
+          "label": "生成张数",
+          "type": "integer",
+          "default": 1,
+          "min": 1,
+          "max": 4,
+          "enabledByDefault": true,
+          "description": "上游范围1–10，默认1；本工具每次最多接收4份结果。GIF可能附带额外分镜并计费，超过4份会触发工具上限。",
+          "nullable": true
+        },
+        {
+          "path": "output_compression",
+          "label": "输出压缩质量",
+          "type": "integer",
+          "default": 100,
+          "min": 0,
+          "max": 100,
+          "condition": {
+            "path": "output_format",
+            "equals": [
+              "jpeg",
+              "webp"
+            ]
+          },
+          "description": "官方默认 100；仅 jpeg/webp 支持，png/svg/gif 不发送此字段。",
+          "nullable": true
+        },
+        {
+          "path": "output_format",
+          "label": "输出文件格式",
+          "type": "string",
+          "default": "png",
+          "enum": [
+            "png",
+            "webp",
+            "jpeg",
+            "svg",
+            "gif"
+          ],
+          "enabledByDefault": true,
+          "description": "官方默认png；SVG/GIF需型号、预览权限和站点分组支持。兔子default/Codex/绘画分组通过提示词指定，官方优惠分组用output_format。GIF独立下载；SVG严格安全校验后独立预览/下载；均不送位图检测。GIF附加分镜仍受最多4结果限制，超限会拒收。",
+          "nullable": true
+        },
+        {
+          "path": "partial_images",
+          "label": "流式预览图数量",
+          "type": "integer",
+          "default": 0,
+          "min": 0,
+          "max": 3,
+          "description": "官方范围0–3、默认0；本工具使用非流式完整响应，因此只可填写0，默认不发送；其它值需要真实流式部分图片事件，当前不支持。",
+          "enabledByDefault": false,
+          "enum": [
+            0
+          ],
+          "nullable": true
+        },
+        {
+          "path": "quality",
+          "label": "图片质量",
+          "type": "string",
+          "default": "auto",
+          "enum": [
+            "auto",
+            "low",
+            "medium",
+            "high",
+            "xhigh",
+            "max"
+          ],
+          "enabledByDefault": true,
+          "description": "官方默认 auto；GPT Image 2.5/2.6 Sunburst 与 Flare 还支持 xhigh/max。兔子基础参数表仅列 auto/low/medium/high，须按分组确认完整透传；高档通常更慢且更贵，不自动替用户选最高档。",
+          "nullable": true
+        },
+        {
+          "path": "response_format",
+          "label": "旧式返回格式",
+          "type": "string",
+          "enum": [
+            "url",
+            "b64_json"
+          ],
+          "description": "官方已弃用，GPT Image 官方固定返回 Base64；部分第三方站可能自行扩展 URL 输出。",
+          "unsupportedReason": "此清单按官方 GPT Image 契约，不发送已弃用的 response_format；第三方扩展须以该站独立文档确认。",
+          "nullable": true
+        },
+        {
+          "path": "safety_identifier",
+          "label": "安全用户标识",
+          "type": "string",
+          "description": "官方最多 128 字符；建议稳定用户哈希，避免明文用户名/邮箱。非空时优先于已弃用 user；无假默认值。",
+          "nullable": true
+        },
+        {
+          "path": "size",
+          "label": "输出尺寸",
+          "type": "string",
+          "default": "1024x1024",
+          "enabledByDefault": true,
+          "description": "工具初始 1024x1024，官方默认 auto。支持 auto、标准尺寸或 WIDTHxHEIGHT（如 2160x3840）；自定义两边须为 16 倍数、每边至多 3840，比例 1:3–3:1，总像素 655360–8294400。2.5 超过 2560x1440 为实验性；第三方渠道尺寸范围另核实。GIF 还受型号专属尺寸限制。",
+          "nullable": true
+        },
+        {
+          "path": "svg",
+          "label": "SVG 配置",
+          "type": "object",
+          "default": {
+            "model": "gpt-5.5"
+          },
+          "condition": {
+            "path": "output_format",
+            "equals": "svg"
+          },
+          "description": "兔子2.6官方优惠分组示例svg:{model:\"gpt-5.5\"}且n=1；default/Codex/绘画分组通过提示词指定，不需svg.model。这不是通用官方默认。仅SVG时发送；返回SVG经严格安全校验后独立Blob预览/下载，不进入位图检测。",
+          "nullable": true
+        }
+      ],
+      "requestFormats": [
+        "auto",
+        "images"
+      ]
+    },
+    {
+      "id": "xuanshutang-gpt-image-26-flare",
+      "protocols": [
+        "images"
+      ],
+      "modelPattern": "^gpt-image-2\\.6-flare$",
+      "title": "玄枢 · GPT Image 2.6 Flare 参数参考",
+      "source": "https://developers.openai.com/api/reference/resources/images/methods/generate",
+      "defaultBody": {
+        "model": "YOUR_MODEL",
+        "prompt": "一只坐在窗边的橘猫，柔和自然光，细腻插画风格",
+        "size": "1024x1024",
+        "quality": "auto",
+        "output_format": "png",
+        "background": "auto",
+        "moderation": "auto",
+        "n": 1
+      },
+      "fields": [
+        {
+          "path": "model",
+          "label": "模型",
+          "type": "string",
+          "required": true,
+          "default": "YOUR_MODEL",
+          "description": "当前所选图片模型；具体参数支持范围以服务商和分组为准。"
+        },
+        {
+          "path": "prompt",
+          "label": "提示词",
+          "type": "string",
+          "required": true,
+          "default": "一只坐在窗边的橘猫，柔和自然光，细腻插画风格",
+          "description": "官方最大 32,000 字符；生成或编辑目标的文字说明。"
+        },
+        {
+          "path": "background",
+          "label": "背景模式",
+          "type": "string",
+          "default": "auto",
+          "enum": [
+            "auto",
+            "opaque",
+            "transparent"
+          ],
+          "enabledByDefault": true,
+          "description": "auto自动、opaque不透明、transparent透明；透明背景需支持的型号及PNG/WebP输出。",
+          "nullable": true
+        },
+        {
+          "path": "complexity",
+          "label": "规划复杂度",
+          "type": "string",
+          "enum": [
+            "low",
+            "medium",
+            "high"
+          ],
+          "description": "独立控制图片规划计算量；省略采用模型配置，官方未给固定默认值。SVG 时控制参考图规划，与 SVG 作者推理独立。",
+          "nullable": true
+        },
+        {
+          "path": "frame_count",
+          "label": "GIF 帧数",
+          "type": "integer",
+          "default": 9,
+          "min": 2,
+          "max": 16,
+          "condition": {
+            "path": "output_format",
+            "equals": "gif"
+          },
+          "description": "官方仅 GIF，有预览权限且渠道支持才可用；上游默认9，范围2–16。GIF不支持真实流式、partial_images、mask或自定义压缩，并有型号专属尺寸限制。结果独立下载，不进入位图来源/超分检测；附加分镜仍受单次最多4结果限制。",
+          "nullable": true
+        },
+        {
+          "path": "frame_duration_ms",
+          "label": "GIF 每帧时长（毫秒）",
+          "type": "integer",
+          "default": 200,
+          "min": 20,
+          "condition": {
+            "path": "output_format",
+            "equals": "gif"
+          },
+          "description": "官方仅 GIF，默认200、最小20；输出舍入到10ms，编码每帧至多655350ms。GIF独立下载，需上游预览权限和渠道支持，不进入位图检测。",
+          "nullable": true
+        },
+        {
+          "path": "moderation",
+          "label": "内容审核等级",
+          "type": "string",
+          "default": "auto",
+          "enum": [
+            "auto",
+            "low"
+          ],
+          "enabledByDefault": true,
+          "description": "审核等级；auto为默认，low限制较少，仍由上游执行审核。",
+          "nullable": true
+        },
+        {
+          "path": "n",
+          "label": "生成张数",
+          "type": "integer",
+          "default": 1,
+          "min": 1,
+          "max": 4,
+          "enabledByDefault": true,
+          "description": "上游范围1–10，默认1；本工具每次最多接收4份结果。GIF可能附带额外分镜并计费，超过4份会触发工具上限。",
+          "nullable": true
+        },
+        {
+          "path": "output_compression",
+          "label": "输出压缩质量",
+          "type": "integer",
+          "default": 100,
+          "min": 0,
+          "max": 100,
+          "condition": {
+            "path": "output_format",
+            "equals": [
+              "jpeg",
+              "webp"
+            ]
+          },
+          "description": "官方默认 100；仅 jpeg/webp 支持，png/svg/gif 不发送此字段。",
+          "nullable": true
+        },
+        {
+          "path": "output_format",
+          "label": "输出文件格式",
+          "type": "string",
+          "default": "png",
+          "enum": [
+            "png",
+            "webp",
+            "jpeg",
+            "svg",
+            "gif"
+          ],
+          "enabledByDefault": true,
+          "description": "官方默认png；SVG/GIF需型号、预览权限和站点分组支持。兔子default/Codex/绘画分组通过提示词指定，官方优惠分组用output_format。GIF独立下载；SVG严格安全校验后独立预览/下载；均不送位图检测。GIF附加分镜仍受最多4结果限制，超限会拒收。",
+          "nullable": true
+        },
+        {
+          "path": "partial_images",
+          "label": "流式预览图数量",
+          "type": "integer",
+          "default": 0,
+          "min": 0,
+          "max": 3,
+          "description": "官方范围0–3、默认0；本工具使用非流式完整响应，因此只可填写0，默认不发送；其它值需要真实流式部分图片事件，当前不支持。",
+          "enabledByDefault": false,
+          "enum": [
+            0
+          ],
+          "nullable": true
+        },
+        {
+          "path": "quality",
+          "label": "图片质量",
+          "type": "string",
+          "default": "auto",
+          "enum": [
+            "auto",
+            "low",
+            "medium",
+            "high",
+            "xhigh",
+            "max"
+          ],
+          "enabledByDefault": true,
+          "description": "支持auto、low、medium、high、xhigh、max。较高质量通常增加耗时和费用；默认auto。",
+          "nullable": true
+        },
+        {
+          "path": "response_format",
+          "label": "旧式返回格式",
+          "type": "string",
+          "enum": [
+            "url",
+            "b64_json"
+          ],
+          "description": "官方已弃用，GPT Image 官方固定返回 Base64；部分第三方站可能自行扩展 URL 输出。",
+          "unsupportedReason": "此清单按官方 GPT Image 契约，不发送已弃用的 response_format；第三方扩展须以该站独立文档确认。",
+          "nullable": true
+        },
+        {
+          "path": "safety_identifier",
+          "label": "安全用户标识",
+          "type": "string",
+          "description": "官方最多 128 字符；建议稳定用户哈希，避免明文用户名/邮箱。非空时优先于已弃用 user；无假默认值。",
+          "nullable": true
+        },
+        {
+          "path": "size",
+          "label": "输出尺寸",
+          "type": "string",
+          "default": "1024x1024",
+          "enabledByDefault": true,
+          "description": "工具初始1024x1024，不是该站统一默认；用户显式选择供应商cURL示例才使用2160x3840。支持自定义尺寸，不锁四档；官方要求两边为16倍数、各<=3840、比例1:3–3:1、总像素655360–8294400。该站兼容性未真实计费验收。",
+          "nullable": true
+        },
+        {
+          "path": "svg",
+          "label": "SVG 配置",
+          "type": "object",
+          "default": {
+            "model": "gpt-5.5"
+          },
+          "condition": {
+            "path": "output_format",
+            "equals": "svg"
+          },
+          "description": "兔子2.6官方优惠分组示例svg:{model:\"gpt-5.5\"}且n=1；default/Codex/绘画分组通过提示词指定，不需svg.model。这不是通用官方默认。仅SVG时发送；返回SVG经严格安全校验后独立Blob预览/下载，不进入位图检测。",
+          "nullable": true
+        }
+      ],
+      "hosts": [
+        "xuanshutang.com"
+      ],
+      "requestFormats": [
+        "auto",
+        "images"
+      ]
+    },
+    {
+      "id": "gemini-nano-banana-3",
+      "protocols": [
+        "gemini"
+      ],
+      "title": "Gemini Nano Banana 3 · 平台扩展参数",
+      "source": "https://apius.tu-zi.com/docs/api/gemini",
+      "defaultBody": {
+        "contents": [
+          {
+            "role": "user",
+            "parts": [
+              {
+                "text": "画一只穿宇航服的猫"
+              }
+            ]
+          }
+        ],
+        "generationConfig": {
+          "responseModalities": [
+            "TEXT",
+            "IMAGE"
+          ],
+          "imageConfig": {
+            "aspectRatio": "1:1",
+            "imageSize": "1K"
+          }
+        }
+      },
+      "fields": [
+        {
+          "path": "contents",
+          "label": "对话与参考素材",
+          "type": "array",
+          "description": "必填；单轮或多轮 contents。parts 可含 text、inlineData、fileData；支持的媒体由所选型号决定。",
+          "required": true,
+          "default": [
+            {
+              "role": "user",
+              "parts": [
+                {
+                  "text": "画一只穿宇航服的猫"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "path": "generationConfig.responseModalities",
+          "label": "返回内容类型",
+          "type": "array",
+          "description": "图片模型通常请求 TEXT 和 IMAGE；必须是该型号支持的组合。",
+          "required": true,
+          "default": [
+            "TEXT",
+            "IMAGE"
+          ],
+          "enabledByDefault": true
+        },
+        {
+          "path": "generationConfig.imageConfig.aspectRatio",
+          "label": "图片宽高比",
+          "type": "string",
+          "description": "14种比例来自官方原生参考；旧型号及转发渠道可能只支持其中一部分。",
+          "default": "1:1",
+          "enum": [
+            "1:1",
+            "1:4",
+            "4:1",
+            "1:8",
+            "8:1",
+            "2:3",
+            "3:2",
+            "3:4",
+            "4:3",
+            "4:5",
+            "5:4",
+            "9:16",
+            "16:9",
+            "21:9"
+          ],
+          "enabledByDefault": true
+        },
+        {
+          "path": "generationConfig.imageConfig.imageSize",
+          "label": "图片分辨率",
+          "type": "string",
+          "description": "该精确型号平台文档支持1K/2K/4K/8K。大尺寸可能超过本工具40MB/64百万像素校验及32百万像素自动检测上限，默认仍1K。",
+          "default": "1K",
+          "enum": [
+            "1K",
+            "2K",
+            "4K",
+            "8K"
+          ],
+          "enabledByDefault": true
+        },
+        {
+          "path": "generationConfig.imageConfig.background",
+          "label": "图片背景",
+          "type": "string",
+          "description": "背景透明模式；只对支持此选项的图片型号有效。",
+          "enum": [
+            "AUTO",
+            "OPAQUE",
+            "TRANSPARENT"
+          ]
+        },
+        {
+          "path": "generationConfig.imageConfig.task",
+          "label": "图片专用任务",
+          "type": "string",
+          "description": "特定型号可使用UPSCALE或SVG_LAYERING；放大需要在contents里提供真实参考图，分层可能只返回SVG文本。默认不发送。",
+          "enum": [
+            "UPSCALE",
+            "SVG_LAYERING"
+          ]
+        },
+        {
+          "path": "systemInstruction",
+          "label": "系统指令",
+          "type": "object",
+          "description": "Content对象，当前只支持文本。不会替代contents里的用户提示词。"
+        },
+        {
+          "path": "tools",
+          "label": "模型工具",
+          "type": "array",
+          "description": "官方Tool数组，例如Google Search、函数声明或代码执行；仅所选型号支持时使用。本工具读取最终文字和图片，不自动执行客户端函数回调。"
+        },
+        {
+          "path": "toolConfig",
+          "label": "工具配置",
+          "type": "object",
+          "description": "配置请求中已声明的工具，例如函数调用模式；结构以官方ToolConfig为准。"
+        },
+        {
+          "path": "safetySettings",
+          "label": "内容安全设置",
+          "type": "array",
+          "description": "每个类别只允许一项；未设置的类别使用上游默认。数组元素应包含category和threshold。"
+        },
+        {
+          "path": "cachedContent",
+          "label": "已有缓存资源",
+          "type": "string",
+          "description": "填写真实cachedContents/{id}资源名；不会自动创建缓存。"
+        },
+        {
+          "path": "serviceTier",
+          "label": "服务等级",
+          "type": "string",
+          "description": "官方默认standard；可用服务等级取决于型号和账户。",
+          "enum": [
+            "unspecified",
+            "standard",
+            "flex",
+            "priority"
+          ]
+        },
+        {
+          "path": "store",
+          "label": "上游请求记录",
+          "type": "boolean",
+          "description": "控制上游请求的记录行为；不设置时沿用项目配置。不会改变本工具的Key内存策略。"
+        },
+        {
+          "path": "continuationToken",
+          "label": "续写令牌",
+          "type": "string",
+          "description": "只填上次CONTINUATION结果的真实令牌；contents必须与原始对话完全一致。"
+        },
+        {
+          "path": "labels",
+          "label": "请求标签",
+          "type": "object",
+          "description": "标签键以字母开头，键和值最长63字符；可使用safety_identifier标签。不要填API Key。"
+        },
+        {
+          "path": "cacheControl",
+          "label": "请求缓存控制",
+          "type": "object",
+          "description": "与cachedContent并用时要求mode为OFF，否则上游可返回INVALID_ARGUMENT。按官方RequestCacheControl结构填写。"
+        },
+        {
+          "path": "generationConfig.candidateCount",
+          "label": "候选数量",
+          "type": "integer",
+          "description": "上游默认1，具体图片型号可能仅支持1；本工具最多接收4张。",
+          "min": 1,
+          "max": 4
+        },
+        {
+          "path": "generationConfig.stopSequences",
+          "label": "停止序列",
+          "type": "array",
+          "description": "最多5个字符串，首次命中时停止；序列本身不会包含在输出中。"
+        },
+        {
+          "path": "generationConfig.maxOutputTokens",
+          "label": "最大输出Token",
+          "type": "integer",
+          "description": "最大输出Token，默认与最大值因型号而异；较大值可能影响耗时和费用。",
+          "min": 1
+        },
+        {
+          "path": "generationConfig.temperature",
+          "label": "随机程度",
+          "type": "number",
+          "description": "官方范围0–2；Gemini3.6Flash及更新型号不再支持且可能忽略此字段。无统一默认值。",
+          "min": 0,
+          "max": 2
+        },
+        {
+          "path": "generationConfig.topP",
+          "label": "核采样",
+          "type": "number",
+          "description": "累计概率采样参数；值与默认因型号而异。Gemini3.6Flash及更新型号可能忽略。"
+        },
+        {
+          "path": "generationConfig.topK",
+          "label": "Top-K采样",
+          "type": "integer",
+          "description": "候选Token上限；部分型号不允许设置。Gemini3.6Flash及更新型号可能忽略。",
+          "min": 1
+        },
+        {
+          "path": "generationConfig.seed",
+          "label": "随机种子",
+          "type": "integer",
+          "description": "不设置时由上游随机生成；种子不保证跨型号、版本或渠道结果一致。"
+        },
+        {
+          "path": "generationConfig.responseMimeType",
+          "label": "文本响应MIME",
+          "type": "string",
+          "description": "控制候选文本，不是返回图片格式；应按型号与responseModalities兼容性设置。",
+          "enum": [
+            "text/plain",
+            "application/json",
+            "text/x.enum"
+          ]
+        },
+        {
+          "path": "generationConfig.responseJsonSchema",
+          "label": "文本JSON结构",
+          "type": "object",
+          "description": "候选文本的JSON结构要求；图片模型不一定支持与图片输出同时使用。"
+        },
+        {
+          "path": "generationConfig.presencePenalty",
+          "label": "存在惩罚",
+          "type": "number",
+          "description": "调整已经出现过的Token的采样倾向；可用范围因型号而异。"
+        },
+        {
+          "path": "generationConfig.frequencyPenalty",
+          "label": "频率惩罚",
+          "type": "number",
+          "description": "按Token出现频率调整采样；可用范围因型号而异。"
+        },
+        {
+          "path": "generationConfig.responseLogprobs",
+          "label": "返回Token概率",
+          "type": "boolean",
+          "description": "开启候选输出的Token概率信息，是否支持由型号决定。"
+        },
+        {
+          "path": "generationConfig.logprobs",
+          "label": "概率候选数",
+          "type": "integer",
+          "description": "仅responseLogprobs=true有效，官方范围0–20。",
+          "min": 0,
+          "max": 20,
+          "condition": {
+            "path": "generationConfig.responseLogprobs",
+            "equals": true
+          }
+        },
+        {
+          "path": "generationConfig.enableEnhancedCivicAnswers",
+          "label": "增强公共事务回答",
+          "type": "boolean",
+          "description": "部分型号才支持，与图片质量没有直接对应关系。"
+        },
+        {
+          "path": "generationConfig.thinkingConfig",
+          "label": "思考配置",
+          "type": "object",
+          "description": "按型号设置thinkingBudget、thinkingLevel等；不支持思考配置的型号会报错，不提供通用虚构默认值。"
+        },
+        {
+          "path": "generationConfig.mediaResolution",
+          "label": "输入媒体解析档位",
+          "type": "string",
+          "description": "输入媒体解析选项，取值与支持范围依具体型号。"
+        },
+        {
+          "path": "generationConfig.enableAffectiveDialog",
+          "label": "情感适应对话",
+          "type": "boolean",
+          "description": "仅所选型号支持时启用，与图片清晰度无直接对应关系。"
+        },
+        {
+          "path": "generationConfig.responseFormat",
+          "label": "分模态输出配置",
+          "type": "object",
+          "description": "原生ResponseFormatConfig，可按模态配置文本/音频/图片；该字段兼容性以型号和渠道为准。"
+        },
+        {
+          "path": "generationConfig.speechConfig",
+          "label": "语音输出配置",
+          "type": "object",
+          "description": "官方通用语音配置，不是图片参数。",
+          "unsupportedReason": "当前工具不解析音频输出。"
+        },
+        {
+          "path": "generationConfig.translationConfig",
+          "label": "实时翻译配置",
+          "type": "object",
+          "description": "官方注明只适用于Live API；不支持当前generateContent路径。",
+          "unsupportedReason": "当前是普通generateContent图片接口，不是Live WebSocket。"
+        },
+        {
+          "path": "generationConfig.audioTranscriptionConfig",
+          "label": "音频转写配置",
+          "type": "object",
+          "description": "官方通用音频转写配置，不是图片参数。",
+          "unsupportedReason": "当前工具未接音频转写。"
+        }
+      ],
+      "modelPattern": "^gemini-nano-banana-3$",
+      "hosts": [
+        "api.tu-zi.com",
+        "apius.tu-zi.com",
+        "apicdn.tu-zi.com",
+        "api.sydney-ai.com"
+      ],
+      "requestFormats": [
+        "auto",
+        "gemini"
+      ]
+    },
+    {
+      "id": "gpt-edits-complete",
+      "protocols": [
+        "edits"
+      ],
+      "modelPattern": "^gpt-image-2(?:\\.[56])?(?:[-.].*)?$",
+      "title": "GPT Image 编辑 · 官方参数与文件上传边界",
+      "source": "https://developers.openai.com/api/reference/resources/images/methods/edit",
+      "defaultBody": {
+        "model": "YOUR_MODEL",
+        "prompt": "一只坐在窗边的橘猫，柔和自然光，细腻插画风格",
+        "size": "1024x1024",
+        "quality": "auto",
+        "output_format": "png",
+        "background": "auto",
+        "moderation": "auto",
+        "n": 1
+      },
+      "fields": [
+        {
+          "path": "model",
+          "label": "模型",
+          "type": "string",
+          "required": true,
+          "default": "YOUR_MODEL",
+          "description": "精确 GPT Image 2.5/2.6 Sunburst 或 Flare 型号；兼容站同名路由可能有分组差异，官方字段不保证该站逐项透传。"
+        },
+        {
+          "path": "image",
+          "label": "编辑原图文件",
+          "type": "file",
+          "required": true,
+          "description": "当前使用真实单图multipart上传；原图在上方文件选择器选择，不写入JSON。"
+        },
+        {
+          "path": "prompt",
+          "label": "提示词",
+          "type": "string",
+          "required": true,
+          "default": "一只坐在窗边的橘猫，柔和自然光，细腻插画风格",
+          "description": "官方最大 32,000 字符；生成或编辑目标的文字说明。"
+        },
+        {
+          "path": "background",
+          "label": "背景模式",
+          "type": "string",
+          "default": "auto",
+          "enum": [
+            "auto",
+            "opaque",
+            "transparent"
+          ],
+          "enabledByDefault": true,
+          "description": "官方默认 auto。透明背景须受支持型号及 png/webp；第三方站需核实透明通道支持。",
+          "nullable": true
+        },
+        {
+          "path": "complexity",
+          "label": "规划复杂度",
+          "type": "string",
+          "enum": [
+            "low",
+            "medium",
+            "high"
+          ],
+          "description": "独立控制图片规划计算量；省略采用模型配置，官方未给固定默认值。SVG 时控制参考图规划，与 SVG 作者推理独立。",
+          "nullable": true
+        },
+        {
+          "path": "frame_count",
+          "label": "GIF 帧数",
+          "type": "integer",
+          "default": 9,
+          "min": 2,
+          "max": 16,
+          "condition": {
+            "path": "output_format",
+            "equals": "gif"
+          },
+          "description": "官方仅 GIF，有预览权限且渠道支持才可用；上游默认9，范围2–16。GIF不支持真实流式、partial_images、mask或自定义压缩，并有型号专属尺寸限制。结果独立下载，不进入位图来源/超分检测；附加分镜仍受单次最多4结果限制。",
+          "nullable": true
+        },
+        {
+          "path": "frame_duration_ms",
+          "label": "GIF 每帧时长（毫秒）",
+          "type": "integer",
+          "default": 200,
+          "min": 20,
+          "condition": {
+            "path": "output_format",
+            "equals": "gif"
+          },
+          "description": "官方仅 GIF，默认200、最小20；输出舍入到10ms，编码每帧至多655350ms。GIF独立下载，需上游预览权限和渠道支持，不进入位图检测。",
+          "nullable": true
+        },
+        {
+          "path": "moderation",
+          "label": "内容审核等级",
+          "type": "string",
+          "default": "auto",
+          "enum": [
+            "auto",
+            "low"
+          ],
+          "enabledByDefault": true,
+          "description": "官方默认 auto，low 为较宽松过滤；当前站点和上游仍执行其审核要求。",
+          "nullable": true
+        },
+        {
+          "path": "n",
+          "label": "生成张数",
+          "type": "integer",
+          "default": 1,
+          "min": 1,
+          "max": 4,
+          "enabledByDefault": true,
+          "description": "上游范围1–10，默认1；本工具每次最多接收4份结果。GIF可能附带额外分镜并计费，超过4份会触发工具上限。",
+          "nullable": true
+        },
+        {
+          "path": "output_compression",
+          "label": "输出压缩质量",
+          "type": "integer",
+          "default": 100,
+          "min": 0,
+          "max": 100,
+          "condition": {
+            "path": "output_format",
+            "equals": [
+              "jpeg",
+              "webp"
+            ]
+          },
+          "description": "官方默认 100；仅 jpeg/webp 支持，png/svg/gif 不发送此字段。",
+          "nullable": true
+        },
+        {
+          "path": "output_format",
+          "label": "输出文件格式",
+          "type": "string",
+          "default": "png",
+          "enum": [
+            "png",
+            "webp",
+            "jpeg",
+            "svg",
+            "gif"
+          ],
+          "enabledByDefault": true,
+          "description": "官方默认png；SVG/GIF需型号、预览权限和站点分组支持。兔子default/Codex/绘画分组通过提示词指定，官方优惠分组用output_format。GIF独立下载；SVG严格安全校验后独立预览/下载；均不送位图检测。GIF附加分镜仍受最多4结果限制，超限会拒收。",
+          "nullable": true
+        },
+        {
+          "path": "partial_images",
+          "label": "流式预览图数量",
+          "type": "integer",
+          "default": 0,
+          "min": 0,
+          "max": 3,
+          "description": "官方范围0–3、默认0；本工具使用非流式完整响应，因此只可填写0，默认不发送；其它值需要真实流式部分图片事件，当前不支持。",
+          "enabledByDefault": false,
+          "enum": [
+            0
+          ],
+          "nullable": true
+        },
+        {
+          "path": "quality",
+          "label": "图片质量",
+          "type": "string",
+          "default": "auto",
+          "enum": [
+            "auto",
+            "low",
+            "medium",
+            "high",
+            "xhigh",
+            "max"
+          ],
+          "enabledByDefault": true,
+          "description": "官方默认 auto；GPT Image 2.5/2.6 Sunburst 与 Flare 还支持 xhigh/max。兔子基础参数表仅列 auto/low/medium/high，须按分组确认完整透传；高档通常更慢且更贵，不自动替用户选最高档。",
+          "nullable": true
+        },
+        {
+          "path": "images",
+          "label": "JSON参考图数组",
+          "type": "array",
+          "description": "官方JSON编辑输入支持image_url或file_id引用；当前适配走单图文件上传。",
+          "unsupportedReason": "当前文件上传模式未接JSON参考图数组和多图输入。"
+        },
+        {
+          "path": "mask",
+          "label": "遮罩引用",
+          "type": "object",
+          "description": "官方JSON遮罩应提供image_url或file_id，不能与markup同时使用。",
+          "unsupportedReason": "当前未接遮罩引用或遮罩文件上传。"
+        },
+        {
+          "path": "markup",
+          "label": "透明叠加标记",
+          "type": "object",
+          "description": "官方2.5/2.6支持透明PNG叠加，需匹配首图旋转后的尺寸并含透明像素；不能与mask并用。",
+          "unsupportedReason": "当前未接JSON标记图引用。"
+        },
+        {
+          "path": "input_fidelity",
+          "label": "旧版输入保真度",
+          "type": "string",
+          "enum": [
+            "high",
+            "low"
+          ],
+          "nullable": true,
+          "description": "官方旧版保真控制参数；GPT Image 2及更高应省略。",
+          "unsupportedReason": "当前匹配GPT Image 2及更高型号，按文档省略此旧参数。"
+        },
+        {
+          "path": "size",
+          "label": "输出尺寸",
+          "type": "string",
+          "default": "1024x1024",
+          "enabledByDefault": true,
+          "description": "当前工具默认1024x1024；可按模型与渠道文档填写WIDTHxHEIGHT。"
+        }
+      ]
+    },
+    {
+      "id": "request-format-images",
+      "protocols": [
+        "images"
+      ],
+      "requestFormats": [
+        "images"
+      ],
+      "title": "香蕉／兼容图片 · model + prompt JSON",
+      "source": "https://apius.tu-zi.com/docs/api/images",
+      "description": "用户显式选择images格式时使用；可填写任意真实图片模型ID，不依赖模型名称猜测，不用于auto。可选扩展不默认发送。",
+      "defaultBody": {
+        "model": "YOUR_MODEL",
+        "prompt": "画一只穿宇航服的猫，柔和自然光，细腻插画风格",
+        "size": "1024x1024",
+        "n": 1,
+        "response_format": "url"
+      },
+      "fields": [
+        {
+          "path": "model",
+          "label": "模型 ID",
+          "type": "string",
+          "required": true,
+          "default": "YOUR_MODEL",
+          "description": "与主表单同步的自由模型 ID；自行填写当前供应商支持图片输出的真实型号。请求格式与型号独立，不固定香蕉版本，不保证任意文字模型可以生图。"
+        },
+        {
+          "path": "prompt",
+          "label": "提示词",
+          "type": "string",
+          "required": true,
+          "default": "画一只穿宇航服的猫，柔和自然光，细腻插画风格",
+          "description": "与主表单同步的绘图或编辑指令；该模板不会替你指定某个香蕉版本。"
+        },
+        {
+          "path": "size",
+          "label": "输出尺寸或比例",
+          "type": "string",
+          "default": "1024x1024",
+          "enabledByDefault": true,
+          "description": "工具初始1024x1024，非上游统一默认。部分香蕉兼容渠道支持宽x高或1:1等比例字符串，取值以服务商当前型号文档为准；不锁固定枚举。"
+        },
+        {
+          "path": "resolution",
+          "label": "分辨率档位",
+          "type": "string",
+          "description": "图像兼容文档在支持的香蕉型号中定义此扩展，例如1K/2K/4K，8K仅特定型号与渠道。不是所有OpenAI图片端点的标准字段，默认不发送。"
+        },
+        {
+          "path": "aspect_ratio",
+          "label": "供应商比例扩展",
+          "type": "string",
+          "description": "供应商自定义扩展，当前公开images文档未核实此顶层字段的通用性；一些渠道通过size传比例。只在该站images文档明确支持时填写，默认不发送，不从Gemini原生或Chat协议推断兼容。"
+        },
+        {
+          "path": "n",
+          "label": "生成张数",
+          "type": "integer",
+          "default": 1,
+          "min": 1,
+          "max": 4,
+          "enabledByDefault": true,
+          "description": "工具初始1；每次最多接收4张，具体香蕉型号可能一次只产一张。不能保证实际产出数量等于n。"
+        },
+        {
+          "path": "response_format",
+          "label": "返回格式",
+          "type": "string",
+          "default": "url",
+          "enabledByDefault": true,
+          "description": "兼容文档使用url或b64_json，最终取值按当前服务商；工具初始url，不保证Google原厂或所有转发站接受同一返回格式。"
+        },
+        {
+          "path": "background",
+          "label": "背景模式",
+          "type": "string",
+          "enum": [
+            "auto",
+            "opaque",
+            "transparent"
+          ],
+          "description": "图像兼容文档在支持的香蕉型号中定义此扩展；透明输出需型号、渠道与文件格式支持。默认不发送。"
+        }
+      ]
+    },
+    {
+      "id": "request-format-chat-messages",
+      "protocols": [
+        "chat"
+      ],
+      "title": "香蕉／兼容图片 · Chat messages JSON",
+      "source": "https://apius.tu-zi.com/docs/api/reference-relay-openai",
+      "defaultBody": {
+        "model": "YOUR_MODEL",
+        "messages": [
+          {
+            "role": "user",
+            "content": [
+              {
+                "type": "text",
+                "text": "画一只穿宇航服的猫，柔和自然光，细腻插画风格"
+              }
+            ]
+          }
+        ],
+        "stream": false,
+        "n": 1
+      },
+      "fields": [
+        {
+          "path": "model",
+          "label": "模型 ID",
+          "type": "string",
+          "required": true,
+          "default": "YOUR_MODEL",
+          "description": "与主表单同步的自由模型 ID；自行填写当前供应商支持图片输出的真实型号。请求格式与型号独立，不固定香蕉版本，不保证任意文字模型可以生图。"
+        },
+        {
+          "path": "messages",
+          "label": "对话消息",
+          "type": "array",
+          "required": true,
+          "default": [
+            {
+              "role": "user",
+              "content": [
+                {
+                  "type": "text",
+                  "text": "画一只穿宇航服的猫，柔和自然光，细腻插画风格"
+                }
+              ]
+            }
+          ],
+          "description": "完整消息数组，至少一条user；content可为文字或多模态内容块数组，例如text、当前型号支持的image_url参考图。文件URL/Base64须真实有效，不把本地路径当上传。"
+        },
+        {
+          "path": "stream",
+          "label": "流式响应",
+          "type": "boolean",
+          "default": false,
+          "enum": [
+            false
+          ],
+          "enabledByDefault": true,
+          "description": "工具尚未实现真实 SSE，当前只允许 false，不会伪装为流式。"
+        },
+        {
+          "path": "temperature",
+          "label": "随机性",
+          "type": "number",
+          "default": 0.7,
+          "min": 0,
+          "max": 2,
+          "enabledByDefault": false,
+          "description": "此处为工具建议初始值，不代表供应商默认值。通常只调整 temperature 或 top_p 之一；依型号支持。 此图片格式模板不默认发送，避免对未声明支持的图片模型强加采样参数。"
+        },
+        {
+          "path": "max_tokens",
+          "label": "输出 token 上限",
+          "type": "integer",
+          "default": 512,
+          "min": 1,
+          "max": 128000,
+          "description": "此处为工具建议初始值，不代表供应商默认值。本字段未默认发送；图片 Base64 或 SVG 可能需要更大预算，过小会截断，按型号与费用上限设置。"
+        },
+        {
+          "path": "top_p",
+          "label": "累计采样概率",
+          "type": "number",
+          "default": 1,
+          "min": 0,
+          "max": 1,
+          "description": "此处为工具建议初始值，不代表供应商默认值。建议与 temperature 二选一调整。"
+        },
+        {
+          "path": "frequency_penalty",
+          "label": "频次惩罚",
+          "type": "number",
+          "default": 0,
+          "min": -2,
+          "max": 2,
+          "description": "此处为工具建议初始值，不代表供应商默认值。正值减少重复，负值增加重复；依型号支持。"
+        },
+        {
+          "path": "presence_penalty",
+          "label": "出现惩罚",
+          "type": "number",
+          "default": 0,
+          "min": -2,
+          "max": 2,
+          "description": "此处为工具建议初始值，不代表供应商默认值。正值鼓励新内容；依型号支持。"
+        },
+        {
+          "path": "messages.0.role",
+          "label": "首条消息角色",
+          "type": "string",
+          "default": "user",
+          "enum": [
+            "system",
+            "developer",
+            "user",
+            "assistant",
+            "tool"
+          ],
+          "description": "对应文档 messages[].role；其余消息在 messages 数组内编辑，角色支持由型号决定。"
+        },
+        {
+          "path": "messages.0.content",
+          "label": "首条消息内容",
+          "type": "array",
+          "description": "首条消息内容可以是多模态数组或纯文字；数组中的text/image_url结构按服务商和型号文档，不能强制转换为字符串。",
+          "types": [
+            "array",
+            "string"
+          ]
+        },
+        {
+          "path": "tools",
+          "label": "工具声明",
+          "type": "array",
+          "description": "仅当模型支持工具调用时配置函数声明；本工具不执行返回的工具调用，只有有效图片或 SVG 才算成功。"
+        },
+        {
+          "path": "tool_choice",
+          "label": "工具选择策略",
+          "type": "string",
+          "description": "工具选择可为字符串或对象，须与 tools 和当前型号能力匹配；本工具不执行工具调用。",
+          "types": [
+            "string",
+            "object"
+          ]
+        },
+        {
+          "path": "response_format",
+          "label": "结构化输出",
+          "type": "object",
+          "description": "json_object/json_schema 等依型号支持；图片输出不等于自动支持结构化输出。"
+        },
+        {
+          "path": "stream_options",
+          "label": "流式附加配置",
+          "type": "object",
+          "description": "文档提供 include_usage 等；只在真实流式时有效。",
+          "unsupportedReason": "当前未接入真实 SSE；非流式不发送 stream_options。"
+        },
+        {
+          "path": "n",
+          "label": "候选数量",
+          "type": "integer",
+          "default": 1,
+          "min": 1,
+          "max": 4,
+          "enabledByDefault": true,
+          "description": "文档依模型支持；本工具最多接收 4 张结果，初始 1。候选数与每个候选图片数不一定相同。"
+        },
+        {
+          "path": "stop",
+          "label": "停止序列",
+          "type": "array",
+          "description": "停止序列可为字符串数组或单字符串，支持情况依型号。",
+          "types": [
+            "array",
+            "string"
+          ]
+        },
+        {
+          "path": "seed",
+          "label": "采样种子",
+          "type": "number",
+          "description": "可选，不保证跨型号或版本可复现；未杜撰默认值。"
+        },
+        {
+          "path": "logit_bias",
+          "label": "Token 偏置",
+          "type": "object",
+          "description": "token ID 到偏置的映射，须上游支持。"
+        },
+        {
+          "path": "modalities",
+          "label": "输出模态",
+          "type": "array",
+          "description": "只在当前图片模型明确支持时配置；文档示例 text/audio 不能推断所有型号支持 image。本工具不处理音频结果。"
+        },
+        {
+          "path": "audio",
+          "label": "音频配置",
+          "type": "object",
+          "description": "文档 voice/format 因型号而异。",
+          "unsupportedReason": "本面板只处理图片或安全 SVG，不读取音频结果。"
+        },
+        {
+          "path": "enable_search",
+          "label": "兼容联网搜索",
+          "type": "boolean",
+          "description": "千问兼容开关，仅依模型和渠道支持；不会据此给图片补造来源证据。"
+        }
+      ],
+      "requestFormats": [
+        "chat_messages"
+      ],
+      "description": "用户显式选择chat_messages格式时使用；模型ID自由填写，但必须由当前服务商明确支持Chat图片输出。普通文字模型不因使用messages就具有生图能力。"
+    },
+    {
+      "id": "request-format-chat-prompt",
+      "protocols": [
+        "chat"
+      ],
+      "requestFormats": [
+        "chat_prompt"
+      ],
+      "title": "香蕉／供应商图片 · Chat prompt JSON",
+      "source": "",
+      "description": "用户显式选择chat_prompt格式时使用；没有messages字段，不固定供应商URL或某个香蕉版本。所列quality/detail_level/aspect_ratio来自供应商示例，默认不强加；必须由当前服务商支持该自定义请求体。",
+      "defaultBody": {
+        "model": "YOUR_MODEL",
+        "prompt": "画一只穿宇航服的猫，柔和自然光，细腻插画风格",
+        "n": 1,
+        "response_format": "url"
+      },
+      "fields": [
+        {
+          "path": "model",
+          "label": "模型 ID",
+          "type": "string",
+          "required": true,
+          "default": "YOUR_MODEL",
+          "description": "与主表单同步的自由模型 ID；自行填写当前供应商支持图片输出的真实型号。请求格式与型号独立，不固定香蕉版本，不保证任意文字模型可以生图。"
+        },
+        {
+          "path": "prompt",
+          "label": "提示词",
+          "type": "string",
+          "required": true,
+          "default": "画一只穿宇航服的猫，柔和自然光，细腻插画风格",
+          "description": "与主表单同步的绘图或编辑指令；该模板不会替你指定某个香蕉版本。"
+        },
+        {
+          "path": "quality",
+          "label": "供应商质量／分辨率档位",
+          "type": "string",
+          "description": "用户提供的521way Chat prompt示例使用1080P；这是供应商适配字段，不等于OpenAI图片quality枚举或所有香蕉模型能力。无跨站默认值，默认不发送。"
+        },
+        {
+          "path": "detail_level",
+          "label": "供应商细节档位",
+          "type": "string",
+          "description": "用户提供的521way示例使用Low；只在当前服务商明确支持时填写，未推断其他枚举或默认值，默认不发送。"
+        },
+        {
+          "path": "aspect_ratio",
+          "label": "供应商宽高比",
+          "type": "string",
+          "description": "用户提供的Chat prompt示例使用1:1；并非标准Chat Completions字段，按该站支持的值填写，默认不发送。"
+        },
+        {
+          "path": "n",
+          "label": "生成张数",
+          "type": "integer",
+          "default": 1,
+          "min": 1,
+          "max": 4,
+          "enabledByDefault": true,
+          "description": "工具初始1，当前每次最多接收4张；供应商或具体型号可限制为1。"
+        },
+        {
+          "path": "response_format",
+          "label": "供应商返回格式",
+          "type": "string",
+          "default": "url",
+          "enabledByDefault": true,
+          "description": "用户提供的Chat prompt示例使用url字符串；不同于标准Chat的response_format结构化输出对象，不可跨格式混用。其他取值须供应商文档支持。"
+        },
+        {
+          "path": "stream",
+          "label": "流式响应",
+          "type": "boolean",
+          "default": false,
+          "enum": [
+            false
+          ],
+          "enabledByDefault": false,
+          "description": "本工具仅接收完整响应。供应商未要求此字段时可省略；只有明确支持时才发送false，不支持true。"
+        }
+      ],
+      "sourceLabel": "用户提供的521way Chat图片请求示例（供应商适配，非OpenAI官方通用协议）"
+    },
+    {
+      "id": "request-format-gemini-camel",
+      "protocols": [
+        "gemini"
+      ],
+      "title": "香蕉／Gemini图片 · 原生 camelCase JSON",
+      "source": "https://aistudio.google.com/api-reference/generate-content/generate-content",
+      "defaultBody": {
+        "contents": [
+          {
+            "role": "user",
+            "parts": [
+              {
+                "text": "画一只穿宇航服的猫"
+              }
+            ]
+          }
+        ],
+        "generationConfig": {
+          "responseModalities": [
+            "TEXT",
+            "IMAGE"
+          ],
+          "imageConfig": {
+            "aspectRatio": "1:1",
+            "imageSize": "1K"
+          }
+        }
+      },
+      "fields": [
+        {
+          "path": "contents",
+          "label": "对话与参考素材",
+          "type": "array",
+          "description": "必填；单轮或多轮 contents。parts 可含 text、inlineData、fileData；支持的媒体由所选型号决定。",
+          "required": true,
+          "default": [
+            {
+              "role": "user",
+              "parts": [
+                {
+                  "text": "画一只穿宇航服的猫"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "path": "generationConfig.responseModalities",
+          "label": "返回内容类型",
+          "type": "array",
+          "description": "图片模型通常请求 TEXT 和 IMAGE；必须是该型号支持的组合。",
+          "required": true,
+          "default": [
+            "TEXT",
+            "IMAGE"
+          ],
+          "enabledByDefault": true
+        },
+        {
+          "path": "generationConfig.imageConfig.aspectRatio",
+          "label": "图片宽高比",
+          "type": "string",
+          "description": "14种比例来自官方原生参考；旧型号及转发渠道可能只支持其中一部分。",
+          "default": "1:1",
+          "enum": [
+            "1:1",
+            "1:4",
+            "4:1",
+            "1:8",
+            "8:1",
+            "2:3",
+            "3:2",
+            "3:4",
+            "4:3",
+            "4:5",
+            "5:4",
+            "9:16",
+            "16:9",
+            "21:9"
+          ],
+          "enabledByDefault": true
+        },
+        {
+          "path": "generationConfig.imageConfig.imageSize",
+          "label": "图片分辨率",
+          "type": "string",
+          "description": "官方原生参考列出512/1K/2K/4K；Gemini 3 Pro等旧型号未必支持512。8K仅特定型号扩展。",
+          "default": "1K",
+          "enum": [
+            "512",
+            "1K",
+            "2K",
+            "4K"
+          ],
+          "enabledByDefault": true
+        },
+        {
+          "path": "generationConfig.imageConfig.background",
+          "label": "图片背景",
+          "type": "string",
+          "description": "背景透明模式；只对支持此选项的图片型号有效。",
+          "enum": [
+            "AUTO",
+            "OPAQUE",
+            "TRANSPARENT"
+          ]
+        },
+        {
+          "path": "generationConfig.imageConfig.task",
+          "label": "图片专用任务",
+          "type": "string",
+          "description": "特定型号可使用UPSCALE或SVG_LAYERING；放大需要在contents里提供真实参考图，分层可能只返回SVG文本。默认不发送。"
+        },
+        {
+          "path": "systemInstruction",
+          "label": "系统指令",
+          "type": "object",
+          "description": "Content对象，当前只支持文本。不会替代contents里的用户提示词。"
+        },
+        {
+          "path": "tools",
+          "label": "模型工具",
+          "type": "array",
+          "description": "官方Tool数组，例如Google Search、函数声明或代码执行；仅所选型号支持时使用。本工具读取最终文字和图片，不自动执行客户端函数回调。"
+        },
+        {
+          "path": "toolConfig",
+          "label": "工具配置",
+          "type": "object",
+          "description": "配置请求中已声明的工具，例如函数调用模式；结构以官方ToolConfig为准。"
+        },
+        {
+          "path": "safetySettings",
+          "label": "内容安全设置",
+          "type": "array",
+          "description": "每个类别只允许一项；未设置的类别使用上游默认。数组元素应包含category和threshold。"
+        },
+        {
+          "path": "cachedContent",
+          "label": "已有缓存资源",
+          "type": "string",
+          "description": "填写真实cachedContents/{id}资源名；不会自动创建缓存。"
+        },
+        {
+          "path": "serviceTier",
+          "label": "服务等级",
+          "type": "string",
+          "description": "官方默认standard；可用服务等级取决于型号和账户。",
+          "enum": [
+            "unspecified",
+            "standard",
+            "flex",
+            "priority"
+          ]
+        },
+        {
+          "path": "store",
+          "label": "上游请求记录",
+          "type": "boolean",
+          "description": "控制上游请求的记录行为；不设置时沿用项目配置。不会改变本工具的Key内存策略。"
+        },
+        {
+          "path": "continuationToken",
+          "label": "续写令牌",
+          "type": "string",
+          "description": "只填上次CONTINUATION结果的真实令牌；contents必须与原始对话完全一致。"
+        },
+        {
+          "path": "labels",
+          "label": "请求标签",
+          "type": "object",
+          "description": "标签键以字母开头，键和值最长63字符；可使用safety_identifier标签。不要填API Key。"
+        },
+        {
+          "path": "cacheControl",
+          "label": "请求缓存控制",
+          "type": "object",
+          "description": "与cachedContent并用时要求mode为OFF，否则上游可返回INVALID_ARGUMENT。按官方RequestCacheControl结构填写。"
+        },
+        {
+          "path": "generationConfig.candidateCount",
+          "label": "候选数量",
+          "type": "integer",
+          "description": "上游默认1，具体图片型号可能仅支持1；本工具最多接收4张。",
+          "min": 1,
+          "max": 4
+        },
+        {
+          "path": "generationConfig.stopSequences",
+          "label": "停止序列",
+          "type": "array",
+          "description": "最多5个字符串，首次命中时停止；序列本身不会包含在输出中。"
+        },
+        {
+          "path": "generationConfig.maxOutputTokens",
+          "label": "最大输出Token",
+          "type": "integer",
+          "description": "最大输出Token，默认与最大值因型号而异；较大值可能影响耗时和费用。",
+          "min": 1
+        },
+        {
+          "path": "generationConfig.temperature",
+          "label": "随机程度",
+          "type": "number",
+          "description": "官方范围0–2；Gemini3.6Flash及更新型号不再支持且可能忽略此字段。无统一默认值。",
+          "min": 0,
+          "max": 2
+        },
+        {
+          "path": "generationConfig.topP",
+          "label": "核采样",
+          "type": "number",
+          "description": "累计概率采样参数；值与默认因型号而异。Gemini3.6Flash及更新型号可能忽略。"
+        },
+        {
+          "path": "generationConfig.topK",
+          "label": "Top-K采样",
+          "type": "integer",
+          "description": "候选Token上限；部分型号不允许设置。Gemini3.6Flash及更新型号可能忽略。",
+          "min": 1
+        },
+        {
+          "path": "generationConfig.seed",
+          "label": "随机种子",
+          "type": "integer",
+          "description": "不设置时由上游随机生成；种子不保证跨型号、版本或渠道结果一致。"
+        },
+        {
+          "path": "generationConfig.responseMimeType",
+          "label": "文本响应MIME",
+          "type": "string",
+          "description": "控制候选文本，不是返回图片格式；应按型号与responseModalities兼容性设置。",
+          "enum": [
+            "text/plain",
+            "application/json",
+            "text/x.enum"
+          ]
+        },
+        {
+          "path": "generationConfig.responseJsonSchema",
+          "label": "文本JSON结构",
+          "type": "object",
+          "description": "候选文本的JSON结构要求；图片模型不一定支持与图片输出同时使用。"
+        },
+        {
+          "path": "generationConfig.presencePenalty",
+          "label": "存在惩罚",
+          "type": "number",
+          "description": "调整已经出现过的Token的采样倾向；可用范围因型号而异。"
+        },
+        {
+          "path": "generationConfig.frequencyPenalty",
+          "label": "频率惩罚",
+          "type": "number",
+          "description": "按Token出现频率调整采样；可用范围因型号而异。"
+        },
+        {
+          "path": "generationConfig.responseLogprobs",
+          "label": "返回Token概率",
+          "type": "boolean",
+          "description": "开启候选输出的Token概率信息，是否支持由型号决定。"
+        },
+        {
+          "path": "generationConfig.logprobs",
+          "label": "概率候选数",
+          "type": "integer",
+          "description": "仅responseLogprobs=true有效，官方范围0–20。",
+          "min": 0,
+          "max": 20,
+          "condition": {
+            "path": "generationConfig.responseLogprobs",
+            "equals": true
+          }
+        },
+        {
+          "path": "generationConfig.enableEnhancedCivicAnswers",
+          "label": "增强公共事务回答",
+          "type": "boolean",
+          "description": "部分型号才支持，与图片质量没有直接对应关系。"
+        },
+        {
+          "path": "generationConfig.thinkingConfig",
+          "label": "思考配置",
+          "type": "object",
+          "description": "按型号设置thinkingBudget、thinkingLevel等；不支持思考配置的型号会报错，不提供通用虚构默认值。"
+        },
+        {
+          "path": "generationConfig.mediaResolution",
+          "label": "输入媒体解析档位",
+          "type": "string",
+          "description": "输入媒体解析选项，取值与支持范围依具体型号。"
+        },
+        {
+          "path": "generationConfig.enableAffectiveDialog",
+          "label": "情感适应对话",
+          "type": "boolean",
+          "description": "仅所选型号支持时启用，与图片清晰度无直接对应关系。"
+        },
+        {
+          "path": "generationConfig.responseFormat",
+          "label": "分模态输出配置",
+          "type": "object",
+          "description": "原生ResponseFormatConfig，可按模态配置文本/音频/图片；该字段兼容性以型号和渠道为准。"
+        },
+        {
+          "path": "generationConfig.speechConfig",
+          "label": "语音输出配置",
+          "type": "object",
+          "description": "官方通用语音配置，不是图片参数。",
+          "unsupportedReason": "当前工具不解析音频输出。"
+        },
+        {
+          "path": "generationConfig.translationConfig",
+          "label": "实时翻译配置",
+          "type": "object",
+          "description": "官方注明只适用于Live API；不支持当前generateContent路径。",
+          "unsupportedReason": "当前是普通generateContent图片接口，不是Live WebSocket。"
+        },
+        {
+          "path": "generationConfig.audioTranscriptionConfig",
+          "label": "音频转写配置",
+          "type": "object",
+          "description": "官方通用音频转写配置，不是图片参数。",
+          "unsupportedReason": "当前工具未接音频转写。"
+        }
+      ],
+      "requestFormats": [
+        "gemini"
+      ],
+      "description": "用户显式选择Gemini原生camelCase格式时使用。模型ID放在请求URL路径，由主表单替换；正文不新增model或prompt别名，contents可包含文本与参考图片。兼容性按服务商实际generateContent接口确认。"
+    },
+    {
+      "id": "request-format-gemini-snake",
+      "protocols": [
+        "gemini"
+      ],
+      "title": "香蕉／Gemini图片 · 原生 snake_case JSON",
+      "source": "https://protobuf.dev/programming-guides/json/",
+      "defaultBody": {
+        "contents": [
+          {
+            "role": "user",
+            "parts": [
+              {
+                "text": "画一只穿宇航服的猫"
+              }
+            ]
+          }
+        ],
+        "generation_config": {
+          "response_modalities": [
+            "TEXT",
+            "IMAGE"
+          ],
+          "image_config": {
+            "aspect_ratio": "1:1",
+            "image_size": "1K"
+          }
+        }
+      },
+      "fields": [
+        {
+          "path": "contents",
+          "label": "对话与参考素材",
+          "type": "array",
+          "description": "必填；单轮或多轮 contents。parts 可含 text、inline_data、file_data；支持的媒体由所选型号决定。 对象内的已声明proto字段也使用snake_case；用户文本和Map/Schema自定义键保持原样。",
+          "required": true,
+          "default": [
+            {
+              "role": "user",
+              "parts": [
+                {
+                  "text": "画一只穿宇航服的猫"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "path": "generation_config.response_modalities",
+          "label": "返回内容类型",
+          "type": "array",
+          "description": "图片模型通常请求 TEXT 和 IMAGE；必须是该型号支持的组合。 对象内的已声明proto字段也使用snake_case；用户文本和Map/Schema自定义键保持原样。",
+          "required": true,
+          "default": [
+            "TEXT",
+            "IMAGE"
+          ],
+          "enabledByDefault": true
+        },
+        {
+          "path": "generation_config.image_config.aspect_ratio",
+          "label": "图片宽高比",
+          "type": "string",
+          "description": "14种比例来自官方原生参考；旧型号及转发渠道可能只支持其中一部分。",
+          "default": "1:1",
+          "enum": [
+            "1:1",
+            "1:4",
+            "4:1",
+            "1:8",
+            "8:1",
+            "2:3",
+            "3:2",
+            "3:4",
+            "4:3",
+            "4:5",
+            "5:4",
+            "9:16",
+            "16:9",
+            "21:9"
+          ],
+          "enabledByDefault": true
+        },
+        {
+          "path": "generation_config.image_config.image_size",
+          "label": "图片分辨率",
+          "type": "string",
+          "description": "官方原生参考列出512/1K/2K/4K；Gemini 3 Pro等旧型号未必支持512。8K仅特定型号扩展。",
+          "default": "1K",
+          "enum": [
+            "512",
+            "1K",
+            "2K",
+            "4K"
+          ],
+          "enabledByDefault": true
+        },
+        {
+          "path": "generation_config.image_config.background",
+          "label": "图片背景",
+          "type": "string",
+          "description": "背景透明模式；只对支持此选项的图片型号有效。",
+          "enum": [
+            "AUTO",
+            "OPAQUE",
+            "TRANSPARENT"
+          ]
+        },
+        {
+          "path": "generation_config.image_config.task",
+          "label": "图片专用任务",
+          "type": "string",
+          "description": "特定型号可使用UPSCALE或SVG_LAYERING；放大需要在contents里提供真实参考图，分层可能只返回SVG文本。默认不发送。"
+        },
+        {
+          "path": "system_instruction",
+          "label": "系统指令",
+          "type": "object",
+          "description": "Content对象，当前只支持文本。不会替代contents里的用户提示词。 对象内的已声明proto字段也使用snake_case；用户文本和Map/Schema自定义键保持原样。"
+        },
+        {
+          "path": "tools",
+          "label": "模型工具",
+          "type": "array",
+          "description": "官方Tool数组，例如Google Search、函数声明或代码执行；仅所选型号支持时使用。本工具读取最终文字和图片，不自动执行客户端函数回调。 对象内的已声明proto字段也使用snake_case；用户文本和Map/Schema自定义键保持原样。"
+        },
+        {
+          "path": "tool_config",
+          "label": "工具配置",
+          "type": "object",
+          "description": "配置请求中已声明的工具，例如函数调用模式；结构以官方ToolConfig为准。 对象内的已声明proto字段也使用snake_case；用户文本和Map/Schema自定义键保持原样。"
+        },
+        {
+          "path": "safety_settings",
+          "label": "内容安全设置",
+          "type": "array",
+          "description": "每个类别只允许一项；未设置的类别使用上游默认。数组元素应包含category和threshold。 对象内的已声明proto字段也使用snake_case；用户文本和Map/Schema自定义键保持原样。"
+        },
+        {
+          "path": "cached_content",
+          "label": "已有缓存资源",
+          "type": "string",
+          "description": "填写真实cached_contents/{id}资源名；不会自动创建缓存。"
+        },
+        {
+          "path": "service_tier",
+          "label": "服务等级",
+          "type": "string",
+          "description": "官方默认standard；可用服务等级取决于型号和账户。",
+          "enum": [
+            "unspecified",
+            "standard",
+            "flex",
+            "priority"
+          ]
+        },
+        {
+          "path": "store",
+          "label": "上游请求记录",
+          "type": "boolean",
+          "description": "控制上游请求的记录行为；不设置时沿用项目配置。不会改变本工具的Key内存策略。"
+        },
+        {
+          "path": "continuation_token",
+          "label": "续写令牌",
+          "type": "string",
+          "description": "只填上次CONTINUATION结果的真实令牌；contents必须与原始对话完全一致。"
+        },
+        {
+          "path": "labels",
+          "label": "请求标签",
+          "type": "object",
+          "description": "标签键以字母开头，键和值最长63字符；可使用safety_identifier标签。不要填API Key。"
+        },
+        {
+          "path": "cache_control",
+          "label": "请求缓存控制",
+          "type": "object",
+          "description": "与cached_content并用时要求mode为OFF，否则上游可返回INVALID_ARGUMENT。按官方RequestCacheControl结构填写。 对象内的已声明proto字段也使用snake_case；用户文本和Map/Schema自定义键保持原样。"
+        },
+        {
+          "path": "generation_config.candidate_count",
+          "label": "候选数量",
+          "type": "integer",
+          "description": "上游默认1，具体图片型号可能仅支持1；本工具最多接收4张。",
+          "min": 1,
+          "max": 4
+        },
+        {
+          "path": "generation_config.stop_sequences",
+          "label": "停止序列",
+          "type": "array",
+          "description": "最多5个字符串，首次命中时停止；序列本身不会包含在输出中。 对象内的已声明proto字段也使用snake_case；用户文本和Map/Schema自定义键保持原样。"
+        },
+        {
+          "path": "generation_config.max_output_tokens",
+          "label": "最大输出Token",
+          "type": "integer",
+          "description": "最大输出Token，默认与最大值因型号而异；较大值可能影响耗时和费用。",
+          "min": 1
+        },
+        {
+          "path": "generation_config.temperature",
+          "label": "随机程度",
+          "type": "number",
+          "description": "官方范围0–2；Gemini3.6Flash及更新型号不再支持且可能忽略此字段。无统一默认值。",
+          "min": 0,
+          "max": 2
+        },
+        {
+          "path": "generation_config.top_p",
+          "label": "核采样",
+          "type": "number",
+          "description": "累计概率采样参数；值与默认因型号而异。Gemini3.6Flash及更新型号可能忽略。"
+        },
+        {
+          "path": "generation_config.top_k",
+          "label": "Top-K采样",
+          "type": "integer",
+          "description": "候选Token上限；部分型号不允许设置。Gemini3.6Flash及更新型号可能忽略。",
+          "min": 1
+        },
+        {
+          "path": "generation_config.seed",
+          "label": "随机种子",
+          "type": "integer",
+          "description": "不设置时由上游随机生成；种子不保证跨型号、版本或渠道结果一致。"
+        },
+        {
+          "path": "generation_config.response_mime_type",
+          "label": "文本响应MIME",
+          "type": "string",
+          "description": "控制候选文本，不是返回图片格式；应按型号与response_modalities兼容性设置。",
+          "enum": [
+            "text/plain",
+            "application/json",
+            "text/x.enum"
+          ]
+        },
+        {
+          "path": "generation_config.response_json_schema",
+          "label": "文本JSON结构",
+          "type": "object",
+          "description": "候选文本的JSON结构要求；图片模型不一定支持与图片输出同时使用。"
+        },
+        {
+          "path": "generation_config.presence_penalty",
+          "label": "存在惩罚",
+          "type": "number",
+          "description": "调整已经出现过的Token的采样倾向；可用范围因型号而异。"
+        },
+        {
+          "path": "generation_config.frequency_penalty",
+          "label": "频率惩罚",
+          "type": "number",
+          "description": "按Token出现频率调整采样；可用范围因型号而异。"
+        },
+        {
+          "path": "generation_config.response_logprobs",
+          "label": "返回Token概率",
+          "type": "boolean",
+          "description": "开启候选输出的Token概率信息，是否支持由型号决定。"
+        },
+        {
+          "path": "generation_config.logprobs",
+          "label": "概率候选数",
+          "type": "integer",
+          "description": "仅response_logprobs=true有效，官方范围0–20。",
+          "min": 0,
+          "max": 20,
+          "condition": {
+            "path": "generation_config.response_logprobs",
+            "equals": true
+          }
+        },
+        {
+          "path": "generation_config.enable_enhanced_civic_answers",
+          "label": "增强公共事务回答",
+          "type": "boolean",
+          "description": "部分型号才支持，与图片质量没有直接对应关系。"
+        },
+        {
+          "path": "generation_config.thinking_config",
+          "label": "思考配置",
+          "type": "object",
+          "description": "按型号设置thinking_budget、thinking_level等；不支持思考配置的型号会报错，不提供通用虚构默认值。 对象内的已声明proto字段也使用snake_case；用户文本和Map/Schema自定义键保持原样。"
+        },
+        {
+          "path": "generation_config.media_resolution",
+          "label": "输入媒体解析档位",
+          "type": "string",
+          "description": "输入媒体解析选项，取值与支持范围依具体型号。"
+        },
+        {
+          "path": "generation_config.enable_affective_dialog",
+          "label": "情感适应对话",
+          "type": "boolean",
+          "description": "仅所选型号支持时启用，与图片清晰度无直接对应关系。"
+        },
+        {
+          "path": "generation_config.response_format",
+          "label": "分模态输出配置",
+          "type": "object",
+          "description": "原生ResponseFormatConfig，可按模态配置文本/音频/图片；该字段兼容性以型号和渠道为准。 对象内的已声明proto字段也使用snake_case；用户文本和Map/Schema自定义键保持原样。"
+        },
+        {
+          "path": "generation_config.speech_config",
+          "label": "语音输出配置",
+          "type": "object",
+          "description": "官方通用语音配置，不是图片参数。 对象内的已声明proto字段也使用snake_case；用户文本和Map/Schema自定义键保持原样。",
+          "unsupportedReason": "当前工具不解析音频输出。"
+        },
+        {
+          "path": "generation_config.translation_config",
+          "label": "实时翻译配置",
+          "type": "object",
+          "description": "官方注明只适用于Live API；不支持当前generateContent路径。 对象内的已声明proto字段也使用snake_case；用户文本和Map/Schema自定义键保持原样。",
+          "unsupportedReason": "当前是普通generateContent图片接口，不是Live WebSocket。"
+        },
+        {
+          "path": "generation_config.audio_transcription_config",
+          "label": "音频转写配置",
+          "type": "object",
+          "description": "官方通用音频转写配置，不是图片参数。 对象内的已声明proto字段也使用snake_case；用户文本和Map/Schema自定义键保持原样。",
+          "unsupportedReason": "当前工具未接音频转写。"
+        }
+      ],
+      "requestFormats": [
+        "gemini_snake"
+      ],
+      "description": "ProtoJSON规范要求解析器同时接受lowerCamelCase和原始proto字段名。此模板使用snake_case，模型仍在URL路径。规范不保证每个第三方转发站正确实现；该站不支持时切camelCase或自定义JSON。不要在同一请求同时发送同字段两种拼写。"
+    }
+  ]
+}

@@ -1,0 +1,728 @@
+{
+  "source": "https://apius.tu-zi.com/pricing",
+  "checkedAt": "2026-12-17",
+  "scope": "模型广场133个生图标签名称及用户2个HaoAPI示例；路由预设不代表供应商已验证",
+  "models": [
+    "flux-3.1-image",
+    "gpt-image-2",
+    "gemini-nano-banana-2.1",
+    "gpt-image-2.5-sunburst",
+    "gemini-3.1-flash-image-preview",
+    "flux-3-image",
+    "gpt-image-2.5-flare",
+    "gpt-image-2.5-1k",
+    "gpt-image-2.6-1k",
+    "gemini-3-pro-image-preview",
+    "gpt-image-2.6",
+    "gpt-image-2.6-sunburst",
+    "gpt-image-2.5",
+    "gpt-image-2.6-flare",
+    "gpt-image-2-1k",
+    "nano-banana-2",
+    "nano-banana-pro",
+    "doubao-seedream-5-5-261028",
+    "gemini-3-pro-image-preview-4k",
+    "gemini-3.1-flash-image",
+    "nano-banana-pro-2k-vip",
+    "gemini-3-pro-image-preview-2k",
+    "gemini-3.1-flash-lite-image",
+    "gemini-3.1-flash-image-preview-2k",
+    "gpt-image-2-vip",
+    "gpt-image-2.5-vip",
+    "mj_imagine",
+    "gemini-3.1-flash-image-preview-4k",
+    "nano-banana-pro-4k",
+    "mj_fast_imagine",
+    "nano-banana-pro-vip",
+    "nano-banana-2-2k",
+    "gemini-2.5-flash-image",
+    "nano-banana-pro-2k",
+    "doubao-seedream-5-0-pro-260628",
+    "gemini-2.5-flash-image-vip",
+    "doubao-seedream-5-0-260128",
+    "gemini-3-pro-image-preview-2k-vip",
+    "seedream-5.0",
+    "doubao-seedream-4-5-251128",
+    "gpt-image-1",
+    "nano-banana-vip",
+    "gemini-3-pro-image-preview-vip",
+    "qwen-image-3.0-pro",
+    "gemini-3-pro-image-preview-4k-vip",
+    "nano-banana",
+    "mj_relax_imagine",
+    "nano-banana-pro-4k-vip",
+    "doubao-seedream-4-0-250828",
+    "doubao-seedream-5-0-flash-260915",
+    "gpt-image-1.5",
+    "gpt-4o-image-vip",
+    "nano-banana-2-4k",
+    "qwen-image-3.0",
+    "mj_turbo_imagine",
+    "nano-banana-hd",
+    "doubao-seedream-5-0-lite-260128",
+    "chatgpt-image-latest",
+    "mj_upscale",
+    "gpt-4o-image",
+    "mj_relax_upscale",
+    "mj_fast_upscale",
+    "mj_variation",
+    "mj_fast_low_variation",
+    "mj_relax_pan",
+    "mj_fast_high_variation",
+    "mj_fast_pan",
+    "mj_fast_variation",
+    "mj_relax_variation",
+    "mj_relax_high_variation",
+    "mj_relax_low_variation",
+    "dall-e-3",
+    "mj_fast_background_eraser",
+    "mj_fast_blend",
+    "mj_fast_custom_zoom",
+    "mj_fast_describe",
+    "mj_fast_edits",
+    "mj_fast_inpaint",
+    "mj_fast_prompt_analyzer",
+    "mj_fast_prompt_analyzer_extended",
+    "mj_fast_reroll",
+    "mj_fast_upload",
+    "mj_fast_upscale_2x",
+    "mj_fast_upscale_4x",
+    "mj_fast_upscale_subtle",
+    "mj_fast_zoom",
+    "mj_high_variation",
+    "mj_pan",
+    "mj_relax_background_eraser",
+    "mj_relax_blend",
+    "mj_relax_describe",
+    "mj_relax_edits",
+    "mj_relax_inpaint",
+    "mj_relax_modal",
+    "mj_relax_pic_reader",
+    "mj_relax_prompt_analyzer_extended",
+    "mj_relax_reroll",
+    "mj_relax_shorten",
+    "mj_relax_upload",
+    "mj_relax_upscale_2x",
+    "mj_relax_upscale_4x",
+    "mj_relax_upscale_creative",
+    "mj_relax_upscale_subtle",
+    "mj_turbo_background_eraser",
+    "mj_turbo_custom_zoom",
+    "mj_turbo_describe",
+    "mj_turbo_edits",
+    "mj_turbo_low_variation",
+    "mj_turbo_modal",
+    "mj_turbo_pan",
+    "mj_turbo_pic_reader",
+    "mj_turbo_prompt_analyzer",
+    "mj_turbo_prompt_analyzer_extended",
+    "mj_turbo_shorten",
+    "mj_turbo_upload",
+    "mj_turbo_upscale",
+    "mj_turbo_upscale_2x",
+    "mj_turbo_upscale_creative",
+    "mj_turbo_upscale_subtle",
+    "mj_turbo_zoom",
+    "mj_fast_modal",
+    "mj_fast_pic_reader",
+    "mj_fast_shorten",
+    "mj_fast_upscale_creative",
+    "mj_relax_custom_zoom",
+    "mj_relax_prompt_analyzer",
+    "mj_relax_zoom",
+    "mj_turbo_blend",
+    "mj_turbo_high_variation",
+    "mj_turbo_inpaint",
+    "mj_turbo_reroll",
+    "mj_turbo_upscale_4x",
+    "mj_turbo_variation",
+    "gemini-3-pro-image-preview-c",
+    "gemini-4-hydrogen",
+    "gemini-nano-banana-3"
+  ],
+  "routes": {
+    "flux-3.1-image": {
+      "protocol": "images",
+      "path": "/v1/images/generations",
+      "note": "按已收录模型匹配推荐接口，供应商兼容性未作真实计费验证。"
+    },
+    "gpt-image-2": {
+      "protocol": "images",
+      "path": "/v1/images/generations",
+      "note": "按已收录模型匹配推荐接口，供应商兼容性未作真实计费验证。"
+    },
+    "gemini-nano-banana-2.1": {
+      "protocol": "gemini",
+      "path": "/v1beta/models/{model}:generateContent",
+      "note": "按已收录模型匹配推荐接口，供应商兼容性未作真实计费验证。"
+    },
+    "gpt-image-2.5-sunburst": {
+      "protocol": "images",
+      "path": "/v1/images/generations",
+      "note": "按已收录模型匹配推荐接口，供应商兼容性未作真实计费验证。"
+    },
+    "gemini-3.1-flash-image-preview": {
+      "protocol": "gemini",
+      "path": "/v1beta/models/{model}:generateContent",
+      "note": "按已收录模型匹配推荐接口，供应商兼容性未作真实计费验证。"
+    },
+    "flux-3-image": {
+      "protocol": "images",
+      "path": "/v1/images/generations",
+      "note": "按已收录模型匹配推荐接口，供应商兼容性未作真实计费验证。"
+    },
+    "gpt-image-2.5-flare": {
+      "protocol": "images",
+      "path": "/v1/images/generations",
+      "note": "按已收录模型匹配推荐接口，供应商兼容性未作真实计费验证。"
+    },
+    "gpt-image-2.5-1k": {
+      "protocol": "images",
+      "path": "/v1/images/generations",
+      "note": "按已收录模型匹配推荐接口，供应商兼容性未作真实计费验证。"
+    },
+    "gpt-image-2.6-1k": {
+      "protocol": "images",
+      "path": "/v1/images/generations",
+      "note": "按已收录模型匹配推荐接口，供应商兼容性未作真实计费验证。"
+    },
+    "gemini-3-pro-image-preview": {
+      "protocol": "gemini",
+      "path": "/v1beta/models/{model}:generateContent",
+      "note": "按已收录模型匹配推荐接口，供应商兼容性未作真实计费验证。"
+    },
+    "gpt-image-2.6": {
+      "protocol": "images",
+      "path": "/v1/images/generations",
+      "note": "按已收录模型匹配推荐接口，供应商兼容性未作真实计费验证。"
+    },
+    "gpt-image-2.6-sunburst": {
+      "protocol": "images",
+      "path": "/v1/images/generations",
+      "note": "按已收录模型匹配推荐接口，供应商兼容性未作真实计费验证。"
+    },
+    "gpt-image-2.5": {
+      "protocol": "images",
+      "path": "/v1/images/generations",
+      "note": "按已收录模型匹配推荐接口，供应商兼容性未作真实计费验证。"
+    },
+    "gpt-image-2.6-flare": {
+      "protocol": "images",
+      "path": "/v1/images/generations",
+      "note": "按已收录模型匹配推荐接口，供应商兼容性未作真实计费验证。"
+    },
+    "gpt-image-2-1k": {
+      "protocol": "images",
+      "path": "/v1/images/generations",
+      "note": "按已收录模型匹配推荐接口，供应商兼容性未作真实计费验证。"
+    },
+    "nano-banana-2": {
+      "protocol": "gemini",
+      "path": "/v1beta/models/{model}:generateContent",
+      "note": "按已收录模型匹配推荐接口，供应商兼容性未作真实计费验证。"
+    },
+    "nano-banana-pro": {
+      "protocol": "gemini",
+      "path": "/v1beta/models/{model}:generateContent",
+      "note": "按已收录模型匹配推荐接口，供应商兼容性未作真实计费验证。"
+    },
+    "doubao-seedream-5-5-261028": {
+      "protocol": "images",
+      "path": "/v1/images/generations",
+      "note": "按已收录模型匹配推荐接口，供应商兼容性未作真实计费验证。"
+    },
+    "gemini-3-pro-image-preview-4k": {
+      "protocol": "gemini",
+      "path": "/v1beta/models/{model}:generateContent",
+      "note": "按已收录模型匹配推荐接口，供应商兼容性未作真实计费验证。"
+    },
+    "gemini-3.1-flash-image": {
+      "protocol": "gemini",
+      "path": "/v1beta/models/{model}:generateContent",
+      "note": "按已收录模型匹配推荐接口，供应商兼容性未作真实计费验证。"
+    },
+    "nano-banana-pro-2k-vip": {
+      "protocol": "gemini",
+      "path": "/v1beta/models/{model}:generateContent",
+      "note": "按已收录模型匹配推荐接口，供应商兼容性未作真实计费验证。"
+    },
+    "gemini-3-pro-image-preview-2k": {
+      "protocol": "gemini",
+      "path": "/v1beta/models/{model}:generateContent",
+      "note": "按已收录模型匹配推荐接口，供应商兼容性未作真实计费验证。"
+    },
+    "gemini-3.1-flash-lite-image": {
+      "protocol": "gemini",
+      "path": "/v1beta/models/{model}:generateContent",
+      "note": "按已收录模型匹配推荐接口，供应商兼容性未作真实计费验证。"
+    },
+    "gemini-3.1-flash-image-preview-2k": {
+      "protocol": "gemini",
+      "path": "/v1beta/models/{model}:generateContent",
+      "note": "按已收录模型匹配推荐接口，供应商兼容性未作真实计费验证。"
+    },
+    "gpt-image-2-vip": {
+      "protocol": "images",
+      "path": "/v1/images/generations",
+      "note": "按已收录模型匹配推荐接口，供应商兼容性未作真实计费验证。"
+    },
+    "gpt-image-2.5-vip": {
+      "protocol": "images",
+      "path": "/v1/images/generations",
+      "note": "按已收录模型匹配推荐接口，供应商兼容性未作真实计费验证。"
+    },
+    "mj_imagine": {
+      "protocol": "mj_imagine",
+      "path": "/mj/submit/imagine",
+      "note": "按已收录模型匹配推荐接口，供应商兼容性未作真实计费验证。"
+    },
+    "gemini-3.1-flash-image-preview-4k": {
+      "protocol": "gemini",
+      "path": "/v1beta/models/{model}:generateContent",
+      "note": "按已收录模型匹配推荐接口，供应商兼容性未作真实计费验证。"
+    },
+    "nano-banana-pro-4k": {
+      "protocol": "gemini",
+      "path": "/v1beta/models/{model}:generateContent",
+      "note": "按已收录模型匹配推荐接口，供应商兼容性未作真实计费验证。"
+    },
+    "mj_fast_imagine": {
+      "protocol": "mj_imagine",
+      "path": "/fast/mj/submit/imagine",
+      "note": "按已收录模型匹配推荐接口，供应商兼容性未作真实计费验证。"
+    },
+    "nano-banana-pro-vip": {
+      "protocol": "gemini",
+      "path": "/v1beta/models/{model}:generateContent",
+      "note": "按已收录模型匹配推荐接口，供应商兼容性未作真实计费验证。"
+    },
+    "nano-banana-2-2k": {
+      "protocol": "gemini",
+      "path": "/v1beta/models/{model}:generateContent",
+      "note": "按已收录模型匹配推荐接口，供应商兼容性未作真实计费验证。"
+    },
+    "gemini-2.5-flash-image": {
+      "protocol": "gemini",
+      "path": "/v1beta/models/{model}:generateContent",
+      "note": "按已收录模型匹配推荐接口，供应商兼容性未作真实计费验证。"
+    },
+    "nano-banana-pro-2k": {
+      "protocol": "gemini",
+      "path": "/v1beta/models/{model}:generateContent",
+      "note": "按已收录模型匹配推荐接口，供应商兼容性未作真实计费验证。"
+    },
+    "doubao-seedream-5-0-pro-260628": {
+      "protocol": "images",
+      "path": "/v1/images/generations",
+      "note": "按已收录模型匹配推荐接口，供应商兼容性未作真实计费验证。"
+    },
+    "gemini-2.5-flash-image-vip": {
+      "protocol": "gemini",
+      "path": "/v1beta/models/{model}:generateContent",
+      "note": "按已收录模型匹配推荐接口，供应商兼容性未作真实计费验证。"
+    },
+    "doubao-seedream-5-0-260128": {
+      "protocol": "images",
+      "path": "/v1/images/generations",
+      "note": "按已收录模型匹配推荐接口，供应商兼容性未作真实计费验证。"
+    },
+    "gemini-3-pro-image-preview-2k-vip": {
+      "protocol": "gemini",
+      "path": "/v1beta/models/{model}:generateContent",
+      "note": "按已收录模型匹配推荐接口，供应商兼容性未作真实计费验证。"
+    },
+    "seedream-5.0": {
+      "protocol": "images",
+      "path": "/v1/images/generations",
+      "note": "按已收录模型匹配推荐接口，供应商兼容性未作真实计费验证。"
+    },
+    "doubao-seedream-4-5-251128": {
+      "protocol": "images",
+      "path": "/v1/images/generations",
+      "note": "按已收录模型匹配推荐接口，供应商兼容性未作真实计费验证。"
+    },
+    "gpt-image-1": {
+      "protocol": "images",
+      "path": "/v1/images/generations",
+      "note": "按已收录模型匹配推荐接口，供应商兼容性未作真实计费验证。"
+    },
+    "nano-banana-vip": {
+      "protocol": "gemini",
+      "path": "/v1beta/models/{model}:generateContent",
+      "note": "按已收录模型匹配推荐接口，供应商兼容性未作真实计费验证。"
+    },
+    "gemini-3-pro-image-preview-vip": {
+      "protocol": "gemini",
+      "path": "/v1beta/models/{model}:generateContent",
+      "note": "按已收录模型匹配推荐接口，供应商兼容性未作真实计费验证。"
+    },
+    "qwen-image-3.0-pro": {
+      "protocol": "images",
+      "path": "/v1/images/generations",
+      "note": "按已收录模型匹配推荐接口，供应商兼容性未作真实计费验证。"
+    },
+    "gemini-3-pro-image-preview-4k-vip": {
+      "protocol": "gemini",
+      "path": "/v1beta/models/{model}:generateContent",
+      "note": "按已收录模型匹配推荐接口，供应商兼容性未作真实计费验证。"
+    },
+    "nano-banana": {
+      "protocol": "gemini",
+      "path": "/v1beta/models/{model}:generateContent",
+      "note": "按已收录模型匹配推荐接口，供应商兼容性未作真实计费验证。"
+    },
+    "mj_relax_imagine": {
+      "protocol": "mj_imagine",
+      "path": "/relax/mj/submit/imagine",
+      "note": "按已收录模型匹配推荐接口，供应商兼容性未作真实计费验证。"
+    },
+    "nano-banana-pro-4k-vip": {
+      "protocol": "gemini",
+      "path": "/v1beta/models/{model}:generateContent",
+      "note": "按已收录模型匹配推荐接口，供应商兼容性未作真实计费验证。"
+    },
+    "doubao-seedream-4-0-250828": {
+      "protocol": "images",
+      "path": "/v1/images/generations",
+      "note": "按已收录模型匹配推荐接口，供应商兼容性未作真实计费验证。"
+    },
+    "doubao-seedream-5-0-flash-260915": {
+      "protocol": "images",
+      "path": "/v1/images/generations",
+      "note": "按已收录模型匹配推荐接口，供应商兼容性未作真实计费验证。"
+    },
+    "gpt-image-1.5": {
+      "protocol": "images",
+      "path": "/v1/images/generations",
+      "note": "按已收录模型匹配推荐接口，供应商兼容性未作真实计费验证。"
+    },
+    "gpt-4o-image-vip": {
+      "protocol": "images",
+      "path": "/v1/images/generations",
+      "note": "按已收录模型匹配推荐接口，供应商兼容性未作真实计费验证。"
+    },
+    "nano-banana-2-4k": {
+      "protocol": "gemini",
+      "path": "/v1beta/models/{model}:generateContent",
+      "note": "按已收录模型匹配推荐接口，供应商兼容性未作真实计费验证。"
+    },
+    "qwen-image-3.0": {
+      "protocol": "images",
+      "path": "/v1/images/generations",
+      "note": "按已收录模型匹配推荐接口，供应商兼容性未作真实计费验证。"
+    },
+    "mj_turbo_imagine": {
+      "protocol": "mj_imagine",
+      "path": "/turbo/mj/submit/imagine",
+      "note": "按已收录模型匹配推荐接口，供应商兼容性未作真实计费验证。"
+    },
+    "nano-banana-hd": {
+      "protocol": "gemini",
+      "path": "/v1beta/models/{model}:generateContent",
+      "note": "按已收录模型匹配推荐接口，供应商兼容性未作真实计费验证。"
+    },
+    "doubao-seedream-5-0-lite-260128": {
+      "protocol": "images",
+      "path": "/v1/images/generations",
+      "note": "按已收录模型匹配推荐接口，供应商兼容性未作真实计费验证。"
+    },
+    "chatgpt-image-latest": {
+      "protocol": "images",
+      "path": "/v1/images/generations",
+      "note": "按已收录模型匹配推荐接口，供应商兼容性未作真实计费验证。"
+    },
+    "mj_upscale": {
+      "protocol": "mj_upscale",
+      "path": "/mj/submit/action",
+      "note": "此项是图片操作，需要源任务实际返回的 taskId 和 customId；不能仅用提示词提交。"
+    },
+    "gpt-4o-image": {
+      "protocol": "images",
+      "path": "/v1/images/generations",
+      "note": "按已收录模型匹配推荐接口，供应商兼容性未作真实计费验证。"
+    },
+    "mj_relax_upscale": {
+      "protocol": "mj_upscale",
+      "path": "/relax/mj/submit/action",
+      "note": "此项是图片操作，需要源任务实际返回的 taskId 和 customId；不能仅用提示词提交。"
+    },
+    "mj_fast_upscale": {
+      "protocol": "mj_upscale",
+      "path": "/fast/mj/submit/action",
+      "note": "此项是图片操作，需要源任务实际返回的 taskId 和 customId；不能仅用提示词提交。"
+    },
+    "mj_variation": {
+      "protocol": "mj_variation",
+      "path": "/mj/submit/action",
+      "note": "此项是图片操作，需要源任务实际返回的 taskId 和 customId；不能仅用提示词提交。"
+    },
+    "mj_fast_low_variation": {
+      "protocol": "mj_variation",
+      "path": "/fast/mj/submit/action",
+      "note": "此项是图片操作，需要源任务实际返回的 taskId 和 customId；不能仅用提示词提交。"
+    },
+    "mj_relax_pan": {
+      "protocol": "mj_pan",
+      "path": "/relax/mj/submit/action",
+      "note": "此项是图片操作，需要源任务实际返回的 taskId 和 customId；不能仅用提示词提交。"
+    },
+    "mj_fast_high_variation": {
+      "protocol": "mj_variation",
+      "path": "/fast/mj/submit/action",
+      "note": "此项是图片操作，需要源任务实际返回的 taskId 和 customId；不能仅用提示词提交。"
+    },
+    "mj_fast_pan": {
+      "protocol": "mj_pan",
+      "path": "/fast/mj/submit/action",
+      "note": "此项是图片操作，需要源任务实际返回的 taskId 和 customId；不能仅用提示词提交。"
+    },
+    "mj_fast_variation": {
+      "protocol": "mj_variation",
+      "path": "/fast/mj/submit/action",
+      "note": "此项是图片操作，需要源任务实际返回的 taskId 和 customId；不能仅用提示词提交。"
+    },
+    "mj_relax_variation": {
+      "protocol": "mj_variation",
+      "path": "/relax/mj/submit/action",
+      "note": "此项是图片操作，需要源任务实际返回的 taskId 和 customId；不能仅用提示词提交。"
+    },
+    "mj_relax_high_variation": {
+      "protocol": "mj_variation",
+      "path": "/relax/mj/submit/action",
+      "note": "此项是图片操作，需要源任务实际返回的 taskId 和 customId；不能仅用提示词提交。"
+    },
+    "mj_relax_low_variation": {
+      "protocol": "mj_variation",
+      "path": "/relax/mj/submit/action",
+      "note": "此项是图片操作，需要源任务实际返回的 taskId 和 customId；不能仅用提示词提交。"
+    },
+    "dall-e-3": {
+      "protocol": "images",
+      "path": "/v1/images/generations",
+      "note": "按已收录模型匹配推荐接口，供应商兼容性未作真实计费验证。"
+    },
+    "mj_fast_background_eraser": {
+      "disabledReason": "这是 MJ 的图片操作名；当前缺少该动作的完整输入适配，不能当作文字生图模型提交。"
+    },
+    "mj_fast_blend": {
+      "disabledReason": "这是 MJ 的图片操作名；当前缺少该动作的完整输入适配，不能当作文字生图模型提交。"
+    },
+    "mj_fast_custom_zoom": {
+      "disabledReason": "这是 MJ 的图片操作名；当前缺少该动作的完整输入适配，不能当作文字生图模型提交。"
+    },
+    "mj_fast_describe": {
+      "disabledReason": "这是 MJ 的图片操作名；当前缺少该动作的完整输入适配，不能当作文字生图模型提交。"
+    },
+    "mj_fast_edits": {
+      "disabledReason": "这是 MJ 的图片操作名；当前缺少该动作的完整输入适配，不能当作文字生图模型提交。"
+    },
+    "mj_fast_inpaint": {
+      "disabledReason": "这是 MJ 的图片操作名；当前缺少该动作的完整输入适配，不能当作文字生图模型提交。"
+    },
+    "mj_fast_prompt_analyzer": {
+      "disabledReason": "这是 MJ 的图片操作名；当前缺少该动作的完整输入适配，不能当作文字生图模型提交。"
+    },
+    "mj_fast_prompt_analyzer_extended": {
+      "disabledReason": "这是 MJ 的图片操作名；当前缺少该动作的完整输入适配，不能当作文字生图模型提交。"
+    },
+    "mj_fast_reroll": {
+      "disabledReason": "这是 MJ 的图片操作名；当前缺少该动作的完整输入适配，不能当作文字生图模型提交。"
+    },
+    "mj_fast_upload": {
+      "disabledReason": "这是 MJ 的图片操作名；当前缺少该动作的完整输入适配，不能当作文字生图模型提交。"
+    },
+    "mj_fast_upscale_2x": {
+      "disabledReason": "这是 MJ 的图片操作名；当前缺少该动作的完整输入适配，不能当作文字生图模型提交。"
+    },
+    "mj_fast_upscale_4x": {
+      "disabledReason": "这是 MJ 的图片操作名；当前缺少该动作的完整输入适配，不能当作文字生图模型提交。"
+    },
+    "mj_fast_upscale_subtle": {
+      "disabledReason": "这是 MJ 的图片操作名；当前缺少该动作的完整输入适配，不能当作文字生图模型提交。"
+    },
+    "mj_fast_zoom": {
+      "disabledReason": "这是 MJ 的图片操作名；当前缺少该动作的完整输入适配，不能当作文字生图模型提交。"
+    },
+    "mj_high_variation": {
+      "protocol": "mj_variation",
+      "path": "/mj/submit/action",
+      "note": "此项是图片操作，需要源任务实际返回的 taskId 和 customId；不能仅用提示词提交。"
+    },
+    "mj_pan": {
+      "protocol": "mj_pan",
+      "path": "/mj/submit/action",
+      "note": "此项是图片操作，需要源任务实际返回的 taskId 和 customId；不能仅用提示词提交。"
+    },
+    "mj_relax_background_eraser": {
+      "disabledReason": "这是 MJ 的图片操作名；当前缺少该动作的完整输入适配，不能当作文字生图模型提交。"
+    },
+    "mj_relax_blend": {
+      "disabledReason": "这是 MJ 的图片操作名；当前缺少该动作的完整输入适配，不能当作文字生图模型提交。"
+    },
+    "mj_relax_describe": {
+      "disabledReason": "这是 MJ 的图片操作名；当前缺少该动作的完整输入适配，不能当作文字生图模型提交。"
+    },
+    "mj_relax_edits": {
+      "disabledReason": "这是 MJ 的图片操作名；当前缺少该动作的完整输入适配，不能当作文字生图模型提交。"
+    },
+    "mj_relax_inpaint": {
+      "disabledReason": "这是 MJ 的图片操作名；当前缺少该动作的完整输入适配，不能当作文字生图模型提交。"
+    },
+    "mj_relax_modal": {
+      "disabledReason": "这是 MJ 的图片操作名；当前缺少该动作的完整输入适配，不能当作文字生图模型提交。"
+    },
+    "mj_relax_pic_reader": {
+      "disabledReason": "这是 MJ 的图片操作名；当前缺少该动作的完整输入适配，不能当作文字生图模型提交。"
+    },
+    "mj_relax_prompt_analyzer_extended": {
+      "disabledReason": "这是 MJ 的图片操作名；当前缺少该动作的完整输入适配，不能当作文字生图模型提交。"
+    },
+    "mj_relax_reroll": {
+      "disabledReason": "这是 MJ 的图片操作名；当前缺少该动作的完整输入适配，不能当作文字生图模型提交。"
+    },
+    "mj_relax_shorten": {
+      "disabledReason": "这是 MJ 的图片操作名；当前缺少该动作的完整输入适配，不能当作文字生图模型提交。"
+    },
+    "mj_relax_upload": {
+      "disabledReason": "这是 MJ 的图片操作名；当前缺少该动作的完整输入适配，不能当作文字生图模型提交。"
+    },
+    "mj_relax_upscale_2x": {
+      "disabledReason": "这是 MJ 的图片操作名；当前缺少该动作的完整输入适配，不能当作文字生图模型提交。"
+    },
+    "mj_relax_upscale_4x": {
+      "disabledReason": "这是 MJ 的图片操作名；当前缺少该动作的完整输入适配，不能当作文字生图模型提交。"
+    },
+    "mj_relax_upscale_creative": {
+      "disabledReason": "这是 MJ 的图片操作名；当前缺少该动作的完整输入适配，不能当作文字生图模型提交。"
+    },
+    "mj_relax_upscale_subtle": {
+      "disabledReason": "这是 MJ 的图片操作名；当前缺少该动作的完整输入适配，不能当作文字生图模型提交。"
+    },
+    "mj_turbo_background_eraser": {
+      "disabledReason": "这是 MJ 的图片操作名；当前缺少该动作的完整输入适配，不能当作文字生图模型提交。"
+    },
+    "mj_turbo_custom_zoom": {
+      "disabledReason": "这是 MJ 的图片操作名；当前缺少该动作的完整输入适配，不能当作文字生图模型提交。"
+    },
+    "mj_turbo_describe": {
+      "disabledReason": "这是 MJ 的图片操作名；当前缺少该动作的完整输入适配，不能当作文字生图模型提交。"
+    },
+    "mj_turbo_edits": {
+      "disabledReason": "这是 MJ 的图片操作名；当前缺少该动作的完整输入适配，不能当作文字生图模型提交。"
+    },
+    "mj_turbo_low_variation": {
+      "protocol": "mj_variation",
+      "path": "/turbo/mj/submit/action",
+      "note": "此项是图片操作，需要源任务实际返回的 taskId 和 customId；不能仅用提示词提交。"
+    },
+    "mj_turbo_modal": {
+      "disabledReason": "这是 MJ 的图片操作名；当前缺少该动作的完整输入适配，不能当作文字生图模型提交。"
+    },
+    "mj_turbo_pan": {
+      "protocol": "mj_pan",
+      "path": "/turbo/mj/submit/action",
+      "note": "此项是图片操作，需要源任务实际返回的 taskId 和 customId；不能仅用提示词提交。"
+    },
+    "mj_turbo_pic_reader": {
+      "disabledReason": "这是 MJ 的图片操作名；当前缺少该动作的完整输入适配，不能当作文字生图模型提交。"
+    },
+    "mj_turbo_prompt_analyzer": {
+      "disabledReason": "这是 MJ 的图片操作名；当前缺少该动作的完整输入适配，不能当作文字生图模型提交。"
+    },
+    "mj_turbo_prompt_analyzer_extended": {
+      "disabledReason": "这是 MJ 的图片操作名；当前缺少该动作的完整输入适配，不能当作文字生图模型提交。"
+    },
+    "mj_turbo_shorten": {
+      "disabledReason": "这是 MJ 的图片操作名；当前缺少该动作的完整输入适配，不能当作文字生图模型提交。"
+    },
+    "mj_turbo_upload": {
+      "disabledReason": "这是 MJ 的图片操作名；当前缺少该动作的完整输入适配，不能当作文字生图模型提交。"
+    },
+    "mj_turbo_upscale": {
+      "protocol": "mj_upscale",
+      "path": "/turbo/mj/submit/action",
+      "note": "此项是图片操作，需要源任务实际返回的 taskId 和 customId；不能仅用提示词提交。"
+    },
+    "mj_turbo_upscale_2x": {
+      "disabledReason": "这是 MJ 的图片操作名；当前缺少该动作的完整输入适配，不能当作文字生图模型提交。"
+    },
+    "mj_turbo_upscale_creative": {
+      "disabledReason": "这是 MJ 的图片操作名；当前缺少该动作的完整输入适配，不能当作文字生图模型提交。"
+    },
+    "mj_turbo_upscale_subtle": {
+      "disabledReason": "这是 MJ 的图片操作名；当前缺少该动作的完整输入适配，不能当作文字生图模型提交。"
+    },
+    "mj_turbo_zoom": {
+      "disabledReason": "这是 MJ 的图片操作名；当前缺少该动作的完整输入适配，不能当作文字生图模型提交。"
+    },
+    "mj_fast_modal": {
+      "disabledReason": "这是 MJ 的图片操作名；当前缺少该动作的完整输入适配，不能当作文字生图模型提交。"
+    },
+    "mj_fast_pic_reader": {
+      "disabledReason": "这是 MJ 的图片操作名；当前缺少该动作的完整输入适配，不能当作文字生图模型提交。"
+    },
+    "mj_fast_shorten": {
+      "disabledReason": "这是 MJ 的图片操作名；当前缺少该动作的完整输入适配，不能当作文字生图模型提交。"
+    },
+    "mj_fast_upscale_creative": {
+      "disabledReason": "这是 MJ 的图片操作名；当前缺少该动作的完整输入适配，不能当作文字生图模型提交。"
+    },
+    "mj_relax_custom_zoom": {
+      "disabledReason": "这是 MJ 的图片操作名；当前缺少该动作的完整输入适配，不能当作文字生图模型提交。"
+    },
+    "mj_relax_prompt_analyzer": {
+      "disabledReason": "这是 MJ 的图片操作名；当前缺少该动作的完整输入适配，不能当作文字生图模型提交。"
+    },
+    "mj_relax_zoom": {
+      "disabledReason": "这是 MJ 的图片操作名；当前缺少该动作的完整输入适配，不能当作文字生图模型提交。"
+    },
+    "mj_turbo_blend": {
+      "disabledReason": "这是 MJ 的图片操作名；当前缺少该动作的完整输入适配，不能当作文字生图模型提交。"
+    },
+    "mj_turbo_high_variation": {
+      "protocol": "mj_variation",
+      "path": "/turbo/mj/submit/action",
+      "note": "此项是图片操作，需要源任务实际返回的 taskId 和 customId；不能仅用提示词提交。"
+    },
+    "mj_turbo_inpaint": {
+      "disabledReason": "这是 MJ 的图片操作名；当前缺少该动作的完整输入适配，不能当作文字生图模型提交。"
+    },
+    "mj_turbo_reroll": {
+      "disabledReason": "这是 MJ 的图片操作名；当前缺少该动作的完整输入适配，不能当作文字生图模型提交。"
+    },
+    "mj_turbo_upscale_4x": {
+      "disabledReason": "这是 MJ 的图片操作名；当前缺少该动作的完整输入适配，不能当作文字生图模型提交。"
+    },
+    "mj_turbo_variation": {
+      "protocol": "mj_variation",
+      "path": "/turbo/mj/submit/action",
+      "note": "此项是图片操作，需要源任务实际返回的 taskId 和 customId；不能仅用提示词提交。"
+    },
+    "gemini-3-pro-image-preview-c": {
+      "protocol": "gemini",
+      "path": "/v1beta/models/{model}:generateContent",
+      "note": "按已收录模型匹配推荐接口，供应商兼容性未作真实计费验证。"
+    },
+    "gemini-4-hydrogen": {
+      "protocol": "svg",
+      "path": "/v1/chat/completions",
+      "note": "按已收录模型匹配推荐接口，供应商兼容性未作真实计费验证。",
+      "body": {
+        "model": "gemini-4-hydrogen",
+        "messages": [
+          {
+            "role": "user",
+            "content": "请生成可独立打开的SVG图片，不使用脚本或外部资源。"
+          }
+        ],
+        "temperature": 0,
+        "stream": false
+      }
+    },
+    "gemini-nano-banana-3": {
+      "protocol": "gemini",
+      "path": "/v1beta/models/{model}:generateContent",
+      "note": "按公开平台文档匹配原生接口，实际权限与可用性由服务商及Key决定。"
+    }
+  }
+}
