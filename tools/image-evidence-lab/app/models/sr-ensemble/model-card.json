@@ -1,0 +1,661 @@
+{
+  "version": "2.0-research",
+  "featureVersion": "residual-color-interpolation-v2",
+  "enabled": true,
+  "scope": "仅在自然照片及Real-ESRGAN general-x4v3（×4 / 输出×2）、anime6B（×4）样本上验证。Topaz、SUPIR、SwinIR、其他超分工具和更复杂编辑未验证；只检查中心256像素局部，局部超分可能漏检。",
+  "fusion": "AND:each classifier >=3/4 patches above own threshold; min gray std>=3; low scores remain uncertain",
+  "thresholds": {
+    "forest": 0.6500000000000001,
+    "boost": 2.2462487936020032,
+    "boostDirection": 1
+  },
+  "weights": {
+    "boost.xml.gz": "82e7df9da6c2ea83016606557aedb4578718140ff5c23165d45cdc7bf73b544c",
+    "forest.xml.gz": "46bbb4268fc6d850aee624b0f41b807e07d58f0db3aa69738be423021c737f11"
+  },
+  "calibration": {
+    "sources": 380,
+    "worstKnownRecall": 0.7266666666666667,
+    "meanKnownRecall": 0.8066666666666666,
+    "negativeAnyVariantFalsePositiveSources": 0,
+    "byFamily": {
+      "anime6b_x4": {
+        "images": 150,
+        "positiveCalls": 121,
+        "rate": 0.8067,
+        "notApplicable": 0
+      },
+      "bicubic_1.5": {
+        "images": 150,
+        "positiveCalls": 0,
+        "rate": 0.0,
+        "notApplicable": 0
+      },
+      "bicubic_2": {
+        "images": 150,
+        "positiveCalls": 0,
+        "rate": 0.0,
+        "notApplicable": 0
+      },
+      "bicubic_3": {
+        "images": 150,
+        "positiveCalls": 0,
+        "rate": 0.0,
+        "notApplicable": 0
+      },
+      "bicubic_4": {
+        "images": 150,
+        "positiveCalls": 0,
+        "rate": 0.0,
+        "notApplicable": 0
+      },
+      "bilinear_1.5": {
+        "images": 150,
+        "positiveCalls": 0,
+        "rate": 0.0,
+        "notApplicable": 0
+      },
+      "bilinear_2": {
+        "images": 150,
+        "positiveCalls": 0,
+        "rate": 0.0,
+        "notApplicable": 0
+      },
+      "bilinear_3": {
+        "images": 150,
+        "positiveCalls": 0,
+        "rate": 0.0,
+        "notApplicable": 0
+      },
+      "bilinear_4": {
+        "images": 150,
+        "positiveCalls": 0,
+        "rate": 0.0,
+        "notApplicable": 0
+      },
+      "denoise": {
+        "images": 150,
+        "positiveCalls": 0,
+        "rate": 0.0,
+        "notApplicable": 0
+      },
+      "general_x2": {
+        "images": 150,
+        "positiveCalls": 133,
+        "rate": 0.8867,
+        "notApplicable": 0
+      },
+      "general_x4": {
+        "images": 150,
+        "positiveCalls": 109,
+        "rate": 0.7267,
+        "notApplicable": 0
+      },
+      "jpeg_then_resize": {
+        "images": 150,
+        "positiveCalls": 0,
+        "rate": 0.0,
+        "notApplicable": 0
+      },
+      "lanczos_1.5": {
+        "images": 150,
+        "positiveCalls": 0,
+        "rate": 0.0,
+        "notApplicable": 0
+      },
+      "lanczos_2": {
+        "images": 150,
+        "positiveCalls": 0,
+        "rate": 0.0,
+        "notApplicable": 0
+      },
+      "lanczos_3": {
+        "images": 150,
+        "positiveCalls": 0,
+        "rate": 0.0,
+        "notApplicable": 0
+      },
+      "lanczos_4": {
+        "images": 150,
+        "positiveCalls": 0,
+        "rate": 0.0,
+        "notApplicable": 0
+      },
+      "matched_cubic_low_bicubic_2": {
+        "images": 150,
+        "positiveCalls": 0,
+        "rate": 0.0,
+        "notApplicable": 0
+      },
+      "matched_cubic_low_bicubic_4": {
+        "images": 150,
+        "positiveCalls": 0,
+        "rate": 0.0,
+        "notApplicable": 0
+      },
+      "matched_cubic_low_bilinear_2": {
+        "images": 150,
+        "positiveCalls": 0,
+        "rate": 0.0,
+        "notApplicable": 0
+      },
+      "matched_cubic_low_bilinear_4": {
+        "images": 150,
+        "positiveCalls": 0,
+        "rate": 0.0,
+        "notApplicable": 0
+      },
+      "matched_cubic_low_lanczos_2": {
+        "images": 150,
+        "positiveCalls": 0,
+        "rate": 0.0,
+        "notApplicable": 0
+      },
+      "matched_cubic_low_lanczos_4": {
+        "images": 150,
+        "positiveCalls": 0,
+        "rate": 0.0,
+        "notApplicable": 0
+      },
+      "matched_cubic_low_nearest_2": {
+        "images": 150,
+        "positiveCalls": 0,
+        "rate": 0.0,
+        "notApplicable": 0
+      },
+      "matched_cubic_low_nearest_4": {
+        "images": 150,
+        "positiveCalls": 0,
+        "rate": 0.0,
+        "notApplicable": 0
+      },
+      "matched_general_outscale2": {
+        "images": 150,
+        "positiveCalls": 0,
+        "rate": 0.0,
+        "notApplicable": 0
+      },
+      "native": {
+        "images": 150,
+        "positiveCalls": 0,
+        "rate": 0.0,
+        "notApplicable": 0
+      },
+      "nearest4": {
+        "images": 150,
+        "positiveCalls": 0,
+        "rate": 0.0,
+        "notApplicable": 0
+      },
+      "resize_then_sharpen": {
+        "images": 150,
+        "positiveCalls": 0,
+        "rate": 0.0,
+        "notApplicable": 0
+      },
+      "sharpen": {
+        "images": 150,
+        "positiveCalls": 0,
+        "rate": 0.0,
+        "notApplicable": 0
+      },
+      "synthetic_gradient": {
+        "images": 18,
+        "positiveCalls": 0,
+        "rate": 0.0,
+        "notApplicable": 0
+      },
+      "synthetic_line_art": {
+        "images": 80,
+        "positiveCalls": 0,
+        "rate": 0.0,
+        "notApplicable": 3
+      },
+      "synthetic_pixel_art": {
+        "images": 20,
+        "positiveCalls": 0,
+        "rate": 0.0,
+        "notApplicable": 0
+      },
+      "synthetic_shapes": {
+        "images": 80,
+        "positiveCalls": 0,
+        "rate": 0.0,
+        "notApplicable": 12
+      },
+      "synthetic_text": {
+        "images": 20,
+        "positiveCalls": 0,
+        "rate": 0.0,
+        "notApplicable": 20
+      },
+      "synthetic_ui": {
+        "images": 20,
+        "positiveCalls": 0,
+        "rate": 0.0,
+        "notApplicable": 0
+      }
+    },
+    "photographicSources": 150,
+    "syntheticSources": 230
+  },
+  "status": "blind_test_completed",
+  "scoreMeaning": "tree votes and boosting margins, not calibrated historical probability",
+  "scriptSHA256": "d202b3406995e9830648d3849dc4b3577089dcf7a9623f74906ae9ceb0388656",
+  "testSummary": {
+    "originals": 125,
+    "knownRecall": 0.6586666666666666,
+    "negativeSourceAnyFalsePositiveRate": 0.0,
+    "negativeFalsePositiveSources": 0,
+    "negativeFPRWilson95": [
+      0,
+      0.0298164567965626
+    ],
+    "zeroFalsePositiveOneSided95Upper": 0.023680957510334832,
+    "perVariant": {
+      "anime6b_x4": {
+        "sourceCount": 125,
+        "positiveCalls": 85,
+        "rate": 0.68,
+        "notApplicable": 2,
+        "conflicts": 23,
+        "wilson95": [
+          0.593905934010664,
+          0.7553601415425735
+        ]
+      },
+      "bicubic_1.5": {
+        "sourceCount": 125,
+        "positiveCalls": 0,
+        "rate": 0.0,
+        "notApplicable": 3,
+        "conflicts": 0,
+        "wilson95": [
+          0,
+          0.0298164567965626
+        ]
+      },
+      "bicubic_2": {
+        "sourceCount": 125,
+        "positiveCalls": 0,
+        "rate": 0.0,
+        "notApplicable": 3,
+        "conflicts": 0,
+        "wilson95": [
+          0,
+          0.0298164567965626
+        ]
+      },
+      "bicubic_3": {
+        "sourceCount": 125,
+        "positiveCalls": 0,
+        "rate": 0.0,
+        "notApplicable": 3,
+        "conflicts": 0,
+        "wilson95": [
+          0,
+          0.0298164567965626
+        ]
+      },
+      "bicubic_4": {
+        "sourceCount": 125,
+        "positiveCalls": 0,
+        "rate": 0.0,
+        "notApplicable": 3,
+        "conflicts": 0,
+        "wilson95": [
+          0,
+          0.0298164567965626
+        ]
+      },
+      "bilinear_1.5": {
+        "sourceCount": 125,
+        "positiveCalls": 0,
+        "rate": 0.0,
+        "notApplicable": 3,
+        "conflicts": 0,
+        "wilson95": [
+          0,
+          0.0298164567965626
+        ]
+      },
+      "bilinear_2": {
+        "sourceCount": 125,
+        "positiveCalls": 0,
+        "rate": 0.0,
+        "notApplicable": 3,
+        "conflicts": 0,
+        "wilson95": [
+          0,
+          0.0298164567965626
+        ]
+      },
+      "bilinear_3": {
+        "sourceCount": 125,
+        "positiveCalls": 0,
+        "rate": 0.0,
+        "notApplicable": 3,
+        "conflicts": 0,
+        "wilson95": [
+          0,
+          0.0298164567965626
+        ]
+      },
+      "bilinear_4": {
+        "sourceCount": 125,
+        "positiveCalls": 0,
+        "rate": 0.0,
+        "notApplicable": 3,
+        "conflicts": 0,
+        "wilson95": [
+          0,
+          0.0298164567965626
+        ]
+      },
+      "denoise": {
+        "sourceCount": 125,
+        "positiveCalls": 0,
+        "rate": 0.0,
+        "notApplicable": 3,
+        "conflicts": 0,
+        "wilson95": [
+          0,
+          0.0298164567965626
+        ]
+      },
+      "general_x2": {
+        "sourceCount": 125,
+        "positiveCalls": 81,
+        "rate": 0.648,
+        "notApplicable": 3,
+        "conflicts": 30,
+        "wilson95": [
+          0.5610009206996934,
+          0.7261734080885242
+        ]
+      },
+      "general_x4": {
+        "sourceCount": 125,
+        "positiveCalls": 81,
+        "rate": 0.648,
+        "notApplicable": 3,
+        "conflicts": 29,
+        "wilson95": [
+          0.5610009206996934,
+          0.7261734080885242
+        ]
+      },
+      "jpeg_then_resize": {
+        "sourceCount": 125,
+        "positiveCalls": 0,
+        "rate": 0.0,
+        "notApplicable": 3,
+        "conflicts": 0,
+        "wilson95": [
+          0,
+          0.0298164567965626
+        ]
+      },
+      "lanczos_1.5": {
+        "sourceCount": 125,
+        "positiveCalls": 0,
+        "rate": 0.0,
+        "notApplicable": 3,
+        "conflicts": 0,
+        "wilson95": [
+          0,
+          0.0298164567965626
+        ]
+      },
+      "lanczos_2": {
+        "sourceCount": 125,
+        "positiveCalls": 0,
+        "rate": 0.0,
+        "notApplicable": 3,
+        "conflicts": 0,
+        "wilson95": [
+          0,
+          0.0298164567965626
+        ]
+      },
+      "lanczos_3": {
+        "sourceCount": 125,
+        "positiveCalls": 0,
+        "rate": 0.0,
+        "notApplicable": 3,
+        "conflicts": 0,
+        "wilson95": [
+          0,
+          0.0298164567965626
+        ]
+      },
+      "lanczos_4": {
+        "sourceCount": 125,
+        "positiveCalls": 0,
+        "rate": 0.0,
+        "notApplicable": 3,
+        "conflicts": 0,
+        "wilson95": [
+          0,
+          0.0298164567965626
+        ]
+      },
+      "matched_cubic_low_bicubic_2": {
+        "sourceCount": 125,
+        "positiveCalls": 0,
+        "rate": 0.0,
+        "notApplicable": 3,
+        "conflicts": 0,
+        "wilson95": [
+          0,
+          0.0298164567965626
+        ]
+      },
+      "matched_cubic_low_bicubic_4": {
+        "sourceCount": 125,
+        "positiveCalls": 0,
+        "rate": 0.0,
+        "notApplicable": 3,
+        "conflicts": 0,
+        "wilson95": [
+          0,
+          0.0298164567965626
+        ]
+      },
+      "matched_cubic_low_bilinear_2": {
+        "sourceCount": 125,
+        "positiveCalls": 0,
+        "rate": 0.0,
+        "notApplicable": 3,
+        "conflicts": 0,
+        "wilson95": [
+          0,
+          0.0298164567965626
+        ]
+      },
+      "matched_cubic_low_bilinear_4": {
+        "sourceCount": 125,
+        "positiveCalls": 0,
+        "rate": 0.0,
+        "notApplicable": 3,
+        "conflicts": 0,
+        "wilson95": [
+          0,
+          0.0298164567965626
+        ]
+      },
+      "matched_cubic_low_lanczos_2": {
+        "sourceCount": 125,
+        "positiveCalls": 0,
+        "rate": 0.0,
+        "notApplicable": 3,
+        "conflicts": 0,
+        "wilson95": [
+          0,
+          0.0298164567965626
+        ]
+      },
+      "matched_cubic_low_lanczos_4": {
+        "sourceCount": 125,
+        "positiveCalls": 0,
+        "rate": 0.0,
+        "notApplicable": 3,
+        "conflicts": 0,
+        "wilson95": [
+          0,
+          0.0298164567965626
+        ]
+      },
+      "matched_cubic_low_nearest_2": {
+        "sourceCount": 125,
+        "positiveCalls": 0,
+        "rate": 0.0,
+        "notApplicable": 3,
+        "conflicts": 0,
+        "wilson95": [
+          0,
+          0.0298164567965626
+        ]
+      },
+      "matched_cubic_low_nearest_4": {
+        "sourceCount": 125,
+        "positiveCalls": 0,
+        "rate": 0.0,
+        "notApplicable": 3,
+        "conflicts": 0,
+        "wilson95": [
+          0,
+          0.0298164567965626
+        ]
+      },
+      "matched_general_outscale2": {
+        "sourceCount": 125,
+        "positiveCalls": 0,
+        "rate": 0.0,
+        "notApplicable": 3,
+        "conflicts": 0,
+        "wilson95": [
+          0,
+          0.0298164567965626
+        ]
+      },
+      "native": {
+        "sourceCount": 125,
+        "positiveCalls": 0,
+        "rate": 0.0,
+        "notApplicable": 3,
+        "conflicts": 3,
+        "wilson95": [
+          0,
+          0.0298164567965626
+        ]
+      },
+      "nearest4": {
+        "sourceCount": 125,
+        "positiveCalls": 0,
+        "rate": 0.0,
+        "notApplicable": 3,
+        "conflicts": 0,
+        "wilson95": [
+          0,
+          0.0298164567965626
+        ]
+      },
+      "resize_then_sharpen": {
+        "sourceCount": 125,
+        "positiveCalls": 0,
+        "rate": 0.0,
+        "notApplicable": 3,
+        "conflicts": 0,
+        "wilson95": [
+          0,
+          0.0298164567965626
+        ]
+      },
+      "sharpen": {
+        "sourceCount": 125,
+        "positiveCalls": 0,
+        "rate": 0.0,
+        "notApplicable": 3,
+        "conflicts": 1,
+        "wilson95": [
+          0,
+          0.0298164567965626
+        ]
+      }
+    },
+    "decisionLimits": "所有低分/分歧/不适用均是不确定，不能断言未超分。",
+    "blindTestFeatureBuildSHA256": "12531eb32de33705e30466f075dbd67099fba3652bc223cb8c2d5272ec38206a"
+  },
+  "protocolSHA256": "58dec2eb6f68cbc0f1727bc0012ff641f3724686631c0430c3b7b5e3dd6bbaf7",
+  "disabledReason": "",
+  "dataProvenance": {
+    "testCounts": {
+      "Urban100": 96,
+      "Kodak24": 24,
+      "DIV2K": 5
+    },
+    "testSourceManifestSHA256": "0042ed2cd9b2a9e67b29b7cc532dde5a0b2433a181cdd71903d6c7f96c7cb23d",
+    "developmentSourceAuditSHA256": "ee01745d0b8ba4871b9e892c1f9d7ca5dc0bd3718ded0e270a8415f743714620",
+    "featureVersion": "residual-color-interpolation-v2",
+    "syntheticControls": "1200 generated variants /1161 unique source RGB, same SHA grouped to same split",
+    "testUse": "125 new photos evaluated once; no threshold update after photo test; line-art stress was used as development diagnosis before photo test"
+  },
+  "pressureRegression": {
+    "ai_example": {
+      "images": 21,
+      "positiveCalls": 0,
+      "notApplicable": 0,
+      "conflicts": 1
+    },
+    "gradient": {
+      "images": 30,
+      "positiveCalls": 0,
+      "notApplicable": 0,
+      "conflicts": 0
+    },
+    "line_art": {
+      "images": 30,
+      "positiveCalls": 0,
+      "notApplicable": 0,
+      "conflicts": 0
+    },
+    "noise": {
+      "images": 30,
+      "positiveCalls": 0,
+      "notApplicable": 0,
+      "conflicts": 0
+    },
+    "pixel_art": {
+      "images": 30,
+      "positiveCalls": 0,
+      "notApplicable": 0,
+      "conflicts": 0
+    },
+    "text": {
+      "images": 30,
+      "positiveCalls": 0,
+      "notApplicable": 30,
+      "conflicts": 0
+    },
+    "ui": {
+      "images": 30,
+      "positiveCalls": 0,
+      "notApplicable": 0,
+      "conflicts": 0
+    }
+  },
+  "pressureLimits": "线稿压力模板已用于开发，复测只算回归；21 AI示例来自4源网格组，完整历史未知，不计入真值误报率。",
+  "generatorVerification": [
+    {
+      "name": "general",
+      "maxAbsError": 4.172325134277344e-06,
+      "check": "Torch weights_only inference vs OpenCV ONNX, shared random native80 input"
+    },
+    {
+      "name": "anime6b",
+      "maxAbsError": 3.5762786865234375e-06,
+      "check": "Torch weights_only inference vs OpenCV ONNX, shared random native80 input"
+    }
+  ]
+}

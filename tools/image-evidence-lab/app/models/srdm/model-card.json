@@ -1,0 +1,11 @@
+{
+  "installed": false,
+  "adapterVersion": "srdm-native-v1",
+  "inputFrames": null,
+  "sourceURL": "https://github.com/msu-video-group/SRDM",
+  "authorWeightsURL": "https://drive.google.com/drive/folders/1kUYLX2PyM6gZomMHDlVG-C1CSuqT1Q7P?usp=sharing",
+  "reason": "缺少可验证的SRDM单帧权重，未执行检测。作者下载目录本次未能列出或取得具体文件；公开示例是三帧模型，不能拿来冒充单张图片检测。",
+  "upstreamCommit": "929621b",
+  "licenseStatus": "未核实到明确的代码或权重再分发许可；当前只预留本机研究适配。",
+  "contributesToSummary": false
+}

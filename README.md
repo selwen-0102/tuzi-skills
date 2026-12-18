@@ -4,6 +4,10 @@
 
 AI 内容生成技能集，支持 Claude Code 和 OpenClaw，由兔子API (api.tu-zi.com) 驱动。
 
+## 独立网页工具
+
+[图迹 · Image Evidence Lab](./tools/image-evidence-lab/README.md)：本机／局域网图片来源与超分证据检查，支持 URL＋Key、多种请求格式的出图测试和自动检测。独立 Python 服务，使用方式与许可见工具目录。
+
 ## 前置要求
 
 - 已安装 Node.js 环境
