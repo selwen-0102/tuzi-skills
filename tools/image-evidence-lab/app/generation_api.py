@@ -512,7 +512,7 @@ def _download_existing(url,workdir):
         message='仅重新下载已有结果，未提交生成。'
         if actual not in ('image/png','image/jpeg','image/webp'):
             message+=' 此格式可下载；现有取证检测仅支持 PNG、JPEG、WebP。'
-        return {'kind':'image','images':[{'path':final,'mime':actual,'extension':extension}],
+        return {'kind':'image','images':[{'path':final,'mime':actual,'extension':extension,'sourceUrl':url}],
                 'text':'','responseModel':'','message':message}
     except GenerationError:
         for item in paths:item.unlink(missing_ok=True)
@@ -632,7 +632,10 @@ def call(config,workdir):
             total+=path.stat().st_size
             if total>MAX_MEDIA:raise GenerationError('图片总量超过 40 MB。')
             final=path.with_suffix(extension);path.replace(final);created[-1]=final
-            saved.append({'path':final,'mime':actual,'extension':extension})
+            # Preserve only an upstream URL that was actually downloaded and
+            # validated above. Inline/base64/direct outputs have no source URL.
+            source_url=value if not value.startswith(('direct:','base64:','svg:','data:')) else ''
+            saved.append({'path':final,'mime':actual,'extension':extension,'sourceUrl':source_url})
         safe_text=_scrub(joined,key)
         if saved:
             message='PNG／JPEG／WebP 等位图保留原始返回字节，未注入请求模型元数据。'

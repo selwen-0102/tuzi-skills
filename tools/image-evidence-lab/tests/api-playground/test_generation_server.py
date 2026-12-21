@@ -1,6 +1,6 @@
 """Local HTTP integration tests: fake credentials and mocked generation only.
 
-Run with python3 tests/run.py (or use your environment Python).
+Run with app/.venv/bin/python tests/api-playground/test_generation_server.py
 No billable request, image analyzer or external network transport is permitted.
 """
 from __future__ import annotations
@@ -113,7 +113,8 @@ class GenerationServerTests(unittest.TestCase):
         self.temp_paths.append(workdir)
         path = workdir / 'original.png'
         path.write_bytes(PNG)
-        return {'kind': 'image', 'images': [{'path': path, 'mime': 'image/png', 'extension': '.png'}],
+        return {'kind': 'image', 'images': [{'path': path, 'mime': 'image/png', 'extension': '.png',
+                                             'sourceUrl': 'https://cdn.example/original-upstream.png?signature=fixture'}],
                 'responseModel': 'mock-server-model', 'text': '', 'message': '模拟图片响应'}
 
     def request(self, method, path, body=None, authorized=True, headers=None):
@@ -472,6 +473,8 @@ class GenerationServerTests(unittest.TestCase):
         self.assertEqual(hashlib.sha256(returned).digest(), hashlib.sha256(PNG).digest())
         self.assertEqual(returned, PNG)
         self.assertEqual(metadata['images'][0]['size'], len(PNG))
+        self.assertEqual(metadata['images'][0]['sourceUrl'],
+                         'https://cdn.example/original-upstream.png?signature=fixture')
         self.assertNotIn('path', metadata['images'][0])
         self.assertEqual(self.calls[0]['key'], TEST_KEY)
 

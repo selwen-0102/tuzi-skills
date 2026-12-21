@@ -147,7 +147,8 @@ class Handler(BaseHTTPRequestHandler):
                 descriptors=[];parts=[];boundary='tuji-'+secrets.token_hex(24)
                 for i,media in enumerate(result.pop('images',[])):
                     name=f'generated-{i+1}'+media['extension'];field=f'image_{i}';file=media['path']
-                    descriptors.append({'field':field,'name':name,'mime':media['mime'],'size':file.stat().st_size})
+                    descriptors.append({'field':field,'name':name,'mime':media['mime'],'size':file.stat().st_size,
+                                        'sourceUrl':media.get('sourceUrl','')})
                     head=(f'--{boundary}\r\nContent-Disposition: form-data; name="{field}"; filename="{name}"\r\nContent-Type: {media["mime"]}\r\n\r\n').encode()
                     parts.append((head,file))
                 result['images']=descriptors

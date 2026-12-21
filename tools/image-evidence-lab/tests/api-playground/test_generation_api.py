@@ -38,6 +38,21 @@ class Tests(unittest.TestCase):
    r=self.run_call([Response({'candidates':[{'content':{'parts':[{'text':'caption'},inline]}}]})],{'protocol':'gemini'});self.assertEqual(r['kind'],'image');self.assertIn('caption',r['text'])
  def test_chat_image_url_download_no_key(self):
   r=self.run_call([Response({'choices':[{'message':{'images':[{'type':'image_url','image_url':{'url':'https://cdn.example/result.png'}}]}}]}),Response(raw=PNG,mime='image/png')],{'protocol':'chat'});self.assertEqual(r['kind'],'image');self.assertNotIn('Authorization',self.calls[1]['headers']);self.assertNotIn('x-key',self.calls[1]['headers'])
+ def test_original_upstream_image_url_for_images_chat_and_gemini(self):
+  source='https://cdn.example/original-upstream.png?sig=fixture-only'
+  payloads=[
+   ('images',{'data':[{'url':source}]}),
+   ('chat',{'choices':[{'message':{'images':[{'type':'image_url','image_url':{'url':source}}]}}]}),
+   ('gemini',{'candidates':[{'content':{'parts':[{'fileData':{'mimeType':'image/png','fileUri':source}}]}}]}),
+  ]
+  for protocol,payload in payloads:
+   with self.subTest(protocol=protocol):
+    self.calls.clear();result=self.run_call([Response(payload),Response(raw=PNG,mime='image/png')],{'protocol':protocol})
+    self.assertEqual(result['images'][0]['sourceUrl'],source)
+    self.assertEqual(self.calls[1]['method'],'GET')
+    self.assertNotIn('Authorization',self.calls[1]['headers'])
+  inline=self.run_call([Response({'data':[{'b64_json':B64}]})])
+  self.assertEqual(inline['images'][0]['sourceUrl'],'')
  def test_chat_markdown_and_data_uri(self):
   r=self.run_call([Response({'choices':[{'message':{'content':f'![image](data:image/png;base64,{B64})'}}]})],{'protocol':'chat'});self.assertEqual(r['kind'],'image')
  def test_svg_text_safe(self):
@@ -242,7 +257,7 @@ class Tests(unittest.TestCase):
  def test_standard_gzip_download_decoded_by_requests(self):
   import gzip,requests,urllib3
   response=requests.Response();response.status_code=200;response.headers={'Content-Type':'image/png','Content-Encoding':'gzip'};response.raw=urllib3.response.HTTPResponse(body=io.BytesIO(gzip.compress(PNG)),headers=response.headers,preload_content=False,decode_content=False)
-  r=self.run_call([Response({'data':[{'url':'https://cdn.example/result'}]}),response]);self.assertEqual(r['images'][0]['path'].read_bytes(),PNG)
+  r=self.run_call([Response({'data':[{'url':'https://cdn.example/result'}]}),response]);self.assertEqual(r['images'][0]['path'].read_bytes(),PNG);self.assertEqual(r['images'][0]['sourceUrl'],'https://cdn.example/result')
  def test_explicit_download_only_one_get_ignores_key_and_protocol(self):
   r=self.run_call([Response(raw=PNG,mime='image/png')],{'action':'download','url':'https://cdn.example/result.png','protocol':None,'key':{'must-not-be-read':'fake'},'auth':'bearer','method':'POST','body':{'model':'MUST_NOT_SUBMIT'}})
   self.assertEqual(len(self.calls),1);self.assertEqual(self.calls[0]['method'],'GET');self.assertEqual(self.calls[0]['url'],'https://cdn.example/result.png');self.assertIsNone(self.calls[0]['data']);self.assertNotIn('Authorization',self.calls[0]['headers']);self.assertNotIn('x-key',self.calls[0]['headers']);self.assertEqual(r['responseModel'],'');self.assertIn('未提交生成',r['message'])
