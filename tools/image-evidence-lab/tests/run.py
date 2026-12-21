@@ -36,13 +36,14 @@ def main() -> int:
         'test_generation_parameter_preservation',
         'test_generation_flexible_formats',
         'test_generation_flexible_formats_independent',
+        'test_generation_storage',
     ])
     for command in commands:
         print(f"Running: {' '.join(command[1:])}", flush=True)
         result = subprocess.run(command, cwd=ROOT, env=env, check=False)
         if result.returncode:
             return result.returncode
-    print('PASS: API, HTTP, parameter data, JavaScript syntax and 8 UI mock suites.')
+    print('PASS: API, HTTP, parameter data, JavaScript syntax and 9 UI mock suites.')
     return 0
 
 
