@@ -1,0 +1,26 @@
+{
+  "model_type": "raiw-source-classify",
+  "schema": "multi-provider-source-v10",
+  "artifact_file": "multi-provider-source-v10.npz",
+  "artifact_sha256": "b3eb961cc68cf283b399bebf11cdf61b2bf41b98fabca0579f8b61d9141f695f",
+  "feature_dimension": 512,
+  "stacked_stage2_dimension": 666,
+  "providers": [
+    "openai",
+    "google",
+    "bytedance",
+    "flux",
+    "stable_diffusion",
+    "meta",
+    "midjourney",
+    "ideogram",
+    "firefly",
+    "xai"
+  ],
+  "abstain_label": "unknown",
+  "library_name": "onnx",
+  "package": "remove-ai-watermarks[source-classify]",
+  "github_repo": "wiltodelta/raiw-source-classify",
+  "github_release_tag": "v10",
+  "license": "apache-2.0"
+}

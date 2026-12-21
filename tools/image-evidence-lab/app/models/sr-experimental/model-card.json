@@ -1,0 +1,151 @@
+{
+  "model": "Tuji SR forensic forest v0.1",
+  "featureVersion": "residual-spectrum-v1",
+  "enabled": false,
+  "experimental": true,
+  "disabledReason": "测试未通过：所测FSRCNN检出率 73.3%；普通处理原图中 6.7% 至少有一个版本被误报，超过5%实验上限。未见ESPCN仅检出 32.0%。该模型保持禁用，不给本图编造分类结果。",
+  "generatorSHA256": {
+    "ESPCN_x2.pb": "59f77351e1d7c0057bf6fe088b4a8a07e42c468c8c8aebb674a6b4ea1823221d",
+    "FSRCNN_x4.pb": "5c68d18db561aed8ead4ffedf1b897ea615baaf60ebf6c35f8e641f8fa4a21bf",
+    "FSRCNN_x2.pb": "366b33f0084c7b3f2bf6724f0a2c77bca94fcec9d7b6d72389d330073b380d5c"
+  },
+  "datasetCommit": "a04b7c6c3a9f0ace74bf205c72a43d32e1c72722",
+  "splitManifestSHA256": "718b01142a64b53636f4c61cdae15457504b31d6d9998ea53984887f2a841118",
+  "trainingScriptSHA256": "590fd5176317a417298760573cb8e97ef5f4487b37ecf759d3ee9db278b0b404",
+  "scope": "仅在BSDS500自然照片、FSRCNN×2/×4及普通处理变体上训练；ESPCN×2留作未见算法测试。Real-ESRGAN、Topaz、AI生成图、插画、截图等未验证。",
+  "threshold": 0.815,
+  "sha256": "0df31a317d8f571e2326a4afd8208fe18c925032c9b1ebd2bd82efbfdf5f75d8",
+  "trainSources": 250,
+  "validationSources": 100,
+  "testSummary": {
+    "originals": 150,
+    "knownRecall": 0.7333,
+    "negativeSourceAnyFalsePositiveRate": 0.0667,
+    "negativeFalsePositiveSources": 10,
+    "unknownESPCNRecall": 0.32,
+    "uncertainIsNotNegative": true,
+    "perVariant": {
+      "bicubic2": {
+        "sourceCount": 150,
+        "positiveCalls": 5,
+        "rate": 0.0333,
+        "notApplicable": 2,
+        "uncertain": 143
+      },
+      "bicubic4": {
+        "sourceCount": 150,
+        "positiveCalls": 0,
+        "rate": 0.0,
+        "notApplicable": 2,
+        "uncertain": 148
+      },
+      "bilinear2": {
+        "sourceCount": 150,
+        "positiveCalls": 7,
+        "rate": 0.0467,
+        "notApplicable": 2,
+        "uncertain": 141
+      },
+      "bilinear4": {
+        "sourceCount": 150,
+        "positiveCalls": 0,
+        "rate": 0.0,
+        "notApplicable": 2,
+        "uncertain": 148
+      },
+      "denoise": {
+        "sourceCount": 150,
+        "positiveCalls": 1,
+        "rate": 0.0067,
+        "notApplicable": 2,
+        "uncertain": 147
+      },
+      "espcn2_unseen": {
+        "sourceCount": 150,
+        "positiveCalls": 48,
+        "rate": 0.32,
+        "notApplicable": 2,
+        "uncertain": 100
+      },
+      "fsrcnn2": {
+        "sourceCount": 150,
+        "positiveCalls": 85,
+        "rate": 0.5667,
+        "notApplicable": 2,
+        "uncertain": 63
+      },
+      "fsrcnn4": {
+        "sourceCount": 150,
+        "positiveCalls": 135,
+        "rate": 0.9,
+        "notApplicable": 2,
+        "uncertain": 13
+      },
+      "lanczos2": {
+        "sourceCount": 150,
+        "positiveCalls": 0,
+        "rate": 0.0,
+        "notApplicable": 2,
+        "uncertain": 148
+      },
+      "lanczos4": {
+        "sourceCount": 150,
+        "positiveCalls": 0,
+        "rate": 0.0,
+        "notApplicable": 2,
+        "uncertain": 148
+      },
+      "native": {
+        "sourceCount": 150,
+        "positiveCalls": 0,
+        "rate": 0.0,
+        "notApplicable": 1,
+        "uncertain": 149
+      },
+      "nearest2": {
+        "sourceCount": 150,
+        "positiveCalls": 0,
+        "rate": 0.0,
+        "notApplicable": 2,
+        "uncertain": 148
+      },
+      "nearest4": {
+        "sourceCount": 150,
+        "positiveCalls": 0,
+        "rate": 0.0,
+        "notApplicable": 2,
+        "uncertain": 148
+      },
+      "sharpen": {
+        "sourceCount": 150,
+        "positiveCalls": 0,
+        "rate": 0.0,
+        "notApplicable": 0,
+        "uncertain": 150
+      }
+    },
+    "threshold": 0.815
+  },
+  "features": 120,
+  "runtimePatches": "native center256 ROI, 4 disjoint96 patches inset16; gray std>=3 all; median and >=3 consensus",
+  "encoding": "all labels share source-specific lossless/JPEG90/JPEG75 codec",
+  "testPolicy": "all below-threshold predictions remain uncertain; no negative historical verdict",
+  "noUniversalAccuracyClaim": true,
+  "statistics": {
+    "negativeAnyVariantFPR95Wilson": [
+      0.0366,
+      0.1184
+    ],
+    "knownRecall95SourceBootstrap": [
+      0.68,
+      0.7867
+    ],
+    "knownRecallDefinition": "FSRCNN2/4 positive calls / all positive images; not_applicable and uncertain count as misses",
+    "negativeFPRDefinition": "fraction original source photos with at least one false positive across11 negative variants",
+    "testOriginalSources": 150,
+    "knownSRImages": 300,
+    "negativeImages": 1650,
+    "unknownESPCNImages": 150,
+    "caution": "数据集、内容与压缩范围有限；统计区间不是全网图片准确率。"
+  }
+}

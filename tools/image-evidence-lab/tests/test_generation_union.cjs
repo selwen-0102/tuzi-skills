@@ -1,0 +1,20 @@
+const fs=require('fs');let original=fs.readFileSync('tests/test_generation_parameters.cjs','utf8');
+original=original.replace("const profiles=[",`fields.push({path:'nullable_seed',label:'可空种子',type:'integer',nullable:true},{path:'seed',label:'种子',type:'integer',min:0},{path:'reference_url',label:'参考图地址',type:'string'},{path:'stop',label:'停止词',types:['string','array']},{path:'tool_choice',label:'工具选择',unionTypes:['string','object']});
+const profiles=[`);
+const start=original.indexOf("const program=");const end=original.indexOf("const temp=",start);
+const prefix=original.slice(0,start);
+const body=String.raw`
+const rowFor=path=>all().find(e=>e.className==='gen-param-row'&&e.children.some(x=>x.tag==='code'&&x.textContent===path));
+const toggleFor=path=>rowFor(path).children[0].children.find(x=>x.tag==='input');
+(async()=>{await tick();const bodyArea=area('生成请求 JSON 正文'),read=()=>JSON.parse(bodyArea.value),key=label('API Key');key.value='test';key.listeners.input();
+let toggle=toggleFor('seed');toggle.checked=true;toggle.listeners.change();let input=aria('参数 种子');assert(!input.disabled);assert(toggleFor('seed').checked);assert(!Object.hasOwn(read(),'seed'));await btn('生成图片').onclick();assert.equal(calls.length,0);input.value='123';input.listeners.input();input.listeners.change();assert.equal(read().seed,123);
+toggle=toggleFor('reference_url');toggle.checked=true;toggle.listeners.change();input=aria('参数 参考图地址');assert(!input.disabled);assert(!Object.hasOwn(read(),'reference_url'));input.value='https://image.example.com/reference.png';input.listeners.change();assert.equal(read().reference_url,'https://image.example.com/reference.png');
+toggle=toggleFor('stop');toggle.checked=true;toggle.listeners.change();let type=aria('参数类型 停止词');assert(!type.disabled);type.value='array';type.listeners.change();input=aria('参数 停止词');input.value='["END","STOP"]';input.listeners.change();assert.deepEqual(read().stop,['END','STOP']);assert.equal(aria('参数类型 停止词').value,'array');
+bodyArea.value=JSON.stringify({...read(),nullable_seed:null,stop:'END',tool_choice:{type:'function',function:{name:'draw'}}});bodyArea.listeners.change();assert.equal(aria('参数类型 停止词').value,'string');assert.equal(aria('参数类型 工具选择').value,'object');await btn('生成图片').onclick();assert.equal(calls.length,1);assert.strictEqual(calls[0].body.nullable_seed,null);assert.strictEqual(read().nullable_seed,null);assert.equal(calls[0].body.stop,'END');assert.deepEqual(calls[0].body.tool_choice,{type:'function',function:{name:'draw'}});
+bodyArea.value=JSON.stringify({...read(),model:null});bodyArea.listeners.change();await btn('生成图片').onclick();assert.equal(calls.length,1,'required model null blocked');
+console.log('PASS optional no-default drafts editable without fake seed/URL, blocked before value; union selectors and direct JSON string/array/object valid');
+})().catch(e=>{console.error(e);process.exit(1)});
+`;
+const tail="const temp='tests/.test_generation_union_runtime.cjs';require('./compile.cjs')(program,temp);";
+const code=prefix+"const program=`const PROFILES=${JSON.stringify(profiles)};\\n`+source+"+JSON.stringify(body)+";\n"+tail;
+const temp='tests/.test_generation_union_driver.cjs';require('./compile.cjs')(code,temp);

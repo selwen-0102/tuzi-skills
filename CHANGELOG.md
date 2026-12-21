@@ -2,6 +2,11 @@
 
 English | [中文](./CHANGELOG.zh.md)
 
+## Unreleased
+
+### Features
+- Add the standalone Image Evidence Lab web tool with configurable image API requests, provenance inspection, super-resolution evidence, open-source licensing and isolated regression tests.
+
 ## 1.47.1 - 2026-03-06
 
 ### Documentation
